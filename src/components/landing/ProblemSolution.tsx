@@ -45,7 +45,7 @@ export function ProblemSolution() {
           <ol className="flex flex-col gap-6">
             {leaks.map((leak, index) => (
               <li key={leak.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3">
-                <span className="pt-0.5 font-mono text-sm text-muted-foreground">
+                <span className="pt-0.5 font-mono text-sm text-caption">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div className="flex flex-col gap-1">
@@ -57,7 +57,7 @@ export function ProblemSolution() {
           </ol>
         </div>
       </Section>
-      <Section className="bg-muted/40">
+      <Section surface="white">
         <SectionIntro eyebrow="Why the last bot got switched off" title="One brain, every channel.">
           Generic chatbots trap people in menus and give up. Actionpackd builds an agent around your business, then runs that same agent wherever customers already write to you.
         </SectionIntro>

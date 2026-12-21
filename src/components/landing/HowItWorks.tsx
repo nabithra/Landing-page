@@ -24,7 +24,7 @@ export function HowItWorks() {
       <ol className="grid gap-8 md:grid-cols-3">
         {steps.map((step, index) => (
           <li key={step.title} className="flex flex-col gap-3">
-            <span className="font-mono text-sm text-muted-foreground">
+            <span className="font-mono text-sm text-caption">
               {String(index + 1).padStart(2, "0")}
             </span>
             <h3 className="text-base font-medium">{step.title}</h3>

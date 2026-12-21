@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Class variant only, so the OS color scheme cannot restyle the page. */
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -36,10 +37,25 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
   --color-brand-foreground: var(--brand-foreground);
+  --color-caption: var(--caption);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-inverse-border: var(--inverse-border);
+  --color-inverse-highlight: var(--inverse-highlight);
+  --color-status-online: var(--status-online);
+  --color-bubble-agent: var(--bubble-agent);
+  --color-bubble-whatsapp: var(--bubble-whatsapp);
+  --color-bubble-instagram: var(--bubble-instagram);
+  --color-bubble-web: var(--bubble-web);
   --color-channel-whatsapp: var(--channel-whatsapp);
+  --color-channel-whatsapp-soft: var(--channel-whatsapp-soft);
   --color-channel-instagram: var(--channel-instagram);
+  --color-channel-instagram-soft: var(--channel-instagram-soft);
   --color-channel-web: var(--channel-web);
+  --color-channel-web-soft: var(--channel-web-soft);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -54,82 +70,68 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #0f172a;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.7 0.12 25);
-  --brand: #f90029;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #f90029;
+  /* #f90029 with white label text is 4.15:1. #ed0029 is the same red, deep enough for 4.5:1. */
+  --brand: #ed0029;
+  --brand-hover: #dc0024;
   --brand-foreground: #ffffff;
-  --channel-whatsapp: oklch(0.68 0.15 155);
-  --channel-instagram: oklch(0.68 0.14 40);
-  --channel-web: oklch(0.62 0.12 250);
+  --caption: #64748b;
+  --inverse: #0f172a;
+  --inverse-foreground: #ffffff;
+  --inverse-muted: #cbd5e1;
+  --inverse-border: #1e293b;
+  --inverse-highlight: rgb(255 255 255 / 0.22);
+  --status-online: #15803d;
+  --bubble-agent: #e8edf5;
+  --bubble-whatsapp: #d1fae5;
+  --bubble-instagram: #fce7f3;
+  --bubble-web: #dbeafe;
+  --channel-whatsapp: #25d366;
+  --channel-whatsapp-soft: #ecfdf5;
+  --channel-instagram: #e1306c;
+  --channel-instagram-soft: #fdf2f8;
+  --channel-web: #2563eb;
+  --channel-web-soft: #eff6ff;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #0f172a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #f90029;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.72 0.12 25);
-  --brand: #f90029;
-  --brand-foreground: #ffffff;
-  --channel-whatsapp: oklch(0.74 0.15 155);
-  --channel-instagram: oklch(0.74 0.13 45);
-  --channel-web: oklch(0.74 0.1 250);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+@keyframes channel-tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @layer base {
@@ -141,5 +143,22 @@
   }
   html {
     @apply font-sans;
+  }
+  h1,
+  h2 {
+    @apply tracking-tight;
+  }
+  :where(a[href], button, [role="tab"], summary) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

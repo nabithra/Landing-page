@@ -1,12 +1,11 @@
 "use client";
 
-import { MenuIcon, MoonIcon, SunIcon, XIcon } from "lucide-react";
+import { MenuIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { BookButton } from "@/components/landing/BookButton";
 import { Wordmark } from "@/components/landing/Wordmark";
-import { Separator } from "@/components/ui/separator";
+import { Button } from "@/components/ui/button";
 
 const links = [
   { href: "#agents", label: "Agents" },
@@ -14,24 +13,8 @@ const links = [
   { href: "#faq", label: "FAQ" },
 ];
 
-function ThemeToggle() {
-  function toggle() {
-    const next = !document.documentElement.classList.contains("dark");
-    document.documentElement.classList.toggle("dark", next);
-    try {
-      localStorage.setItem("theme", next ? "dark" : "light");
-    } catch {
-      /* private mode */
-    }
-  }
-
-  return (
-    <Button variant="ghost" size="icon" aria-label="Toggle color scheme" onClick={toggle}>
-      <SunIcon className="hidden dark:inline" />
-      <MoonIcon className="dark:hidden" />
-    </Button>
-  );
-}
+const navLinkClass =
+  "cursor-pointer rounded-sm text-sm text-muted-foreground outline-none transition-colors duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand/40";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -46,10 +29,10 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 bg-background/95">
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-card/85 backdrop-blur-md">
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:ring-3 focus:ring-ring"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:ring-2 focus:ring-brand/40"
       >
         Skip to content
       </a>
@@ -59,16 +42,11 @@ export function Navbar() {
         </Link>
         <nav aria-label="Page" className="hidden items-center gap-6 md:flex">
           {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-sm text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring"
-            >
+            <a key={link.href} href={link.href} className={navLinkClass}>
               {link.label}
             </a>
           ))}
         </nav>
-        <ThemeToggle />
         <BookButton className="hidden md:inline-flex" />
         <Button
           variant="ghost"
@@ -83,17 +61,13 @@ export function Navbar() {
         </Button>
       </div>
       {open ? (
-        <nav
-          id="mobile-nav"
-          aria-label="Page"
-          className="flex flex-col gap-1 px-5 py-3 md:hidden"
-        >
+        <nav id="mobile-nav" aria-label="Page" className="flex flex-col gap-1 px-5 py-3 md:hidden">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="rounded-md px-2 py-2 text-sm outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring"
+              className="cursor-pointer rounded-md px-2 py-2 text-sm outline-none transition-colors duration-200 hover:bg-muted focus-visible:ring-2 focus-visible:ring-brand/40"
             >
               {link.label}
             </a>
@@ -103,7 +77,6 @@ export function Navbar() {
           </div>
         </nav>
       ) : null}
-      <Separator />
     </header>
   );
 }

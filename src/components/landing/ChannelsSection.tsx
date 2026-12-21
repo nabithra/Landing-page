@@ -4,7 +4,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { ChannelDot, type ChannelId } from "@/components/landing/ChannelDot";
+import { ChannelIcon, type ChannelId } from "@/components/landing/ChannelIcon";
 import { Section, SectionIntro } from "@/components/landing/SectionIntro";
 
 const coverage: { id: ChannelId; title: string; body: string }[] = [
@@ -27,7 +27,7 @@ const coverage: { id: ChannelId; title: string; body: string }[] = [
 
 export function ChannelsSection() {
   return (
-    <Section id="channels">
+    <Section id="channels" surface="white">
       <SectionIntro
         eyebrow="Same answer, whichever app they used"
         title="One thread of context. A person when it needs one."
@@ -36,11 +36,11 @@ export function ChannelsSection() {
       </SectionIntro>
       <div className="grid gap-4 md:grid-cols-3">
         {coverage.map((item) => (
-          <Card key={item.id}>
+          <Card key={item.id} className="shadow-xs ring-border">
             <CardHeader>
               <CardTitle>
-                <h3 className="flex items-center gap-2">
-                  <ChannelDot channel={item.id} />
+                <h3 className="flex items-center gap-2.5">
+                  <ChannelIcon channel={item.id} className="size-8" />
                   {item.title}
                 </h3>
               </CardTitle>

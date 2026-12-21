@@ -1,4 +1,5 @@
-import { ArrowRightIcon, MessageCircleIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
+import { ChannelIcon } from "@/components/landing/ChannelIcon";
 import { Button } from "@/components/ui/button";
 import { BOOKING_URL, WHATSAPP_URL } from "@/lib/config";
 import { cn } from "@/lib/utils";
@@ -63,7 +64,7 @@ export function WhatsAppButton({
         ) : undefined
       }
     >
-      <MessageCircleIcon data-icon="inline-start" />
+      <ChannelIcon channel="whatsapp" presentation="mark" data-icon="inline-start" />
       {children}
     </Button>
   );
