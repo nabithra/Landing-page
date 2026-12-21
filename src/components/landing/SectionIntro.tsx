@@ -5,13 +5,15 @@ export function Section({
   id,
   children,
   className,
+  surface = "canvas",
 }: {
   id?: string;
   children: ReactNode;
   className?: string;
+  surface?: "canvas" | "white";
 }) {
   return (
-    <section id={id} className={cn("scroll-mt-20", className)}>
+    <section id={id} className={cn("scroll-mt-20", surface === "white" && "bg-card", className)}>
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 py-16 md:px-6 md:py-20">
         {children}
       </div>
@@ -30,7 +32,7 @@ export function SectionIntro({
 }) {
   return (
     <div className="flex max-w-2xl flex-col gap-3">
-      <p className="text-sm font-medium text-muted-foreground">{eyebrow}</p>
+      <p className="font-mono text-xs font-medium text-caption">{eyebrow}</p>
       <h2 className="text-3xl font-semibold tracking-tight text-balance md:text-4xl">
         {title}
       </h2>

@@ -1,129 +1,107 @@
 "use client";
 
-import { CameraIcon, GlobeIcon, MessageCircleIcon } from "lucide-react";
+import { useEffect, useState, type FocusEvent, type MouseEvent } from "react";
+import { CheckIcon } from "lucide-react";
+import { ChannelIcon, type ChannelId } from "@/components/landing/ChannelIcon";
+import { channelThreads } from "@/components/landing/channel-threads";
+import { Thread } from "@/components/landing/Thread";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Thread, type ThreadMessage } from "@/components/landing/Thread";
 
-const channels: {
-  value: string;
-  label: string;
-  icon: typeof MessageCircleIcon;
-  role: string;
-  messages: ThreadMessage[];
-}[] = [
-  {
-    value: "whatsapp",
-    label: "WhatsApp",
-    icon: MessageCircleIcon,
-    role: "Sales",
-    messages: [
-      {
-        from: "Customer",
-        text: "Do you install, or is it pickup only? What's the price if I take two?",
-      },
-      {
-        from: "Agent",
-        text: "Install is inside the city. Pickup is free. I'll send today's price for two, and I can hold an install slot this week or text you the pickup address.",
-      },
-      { from: "Customer", text: "Install. Thursday afternoon if you have it." },
-      {
-        from: "Agent",
-        text: "Thursday 2–5pm is open. I need your area and a phone number, then I'll lock it. A person confirms the slot if the job needs a site visit.",
-      },
-    ],
-  },
-  {
-    value: "instagram",
-    label: "Instagram",
-    icon: CameraIcon,
-    role: "Support",
-    messages: [
-      { from: "Customer", text: "Order 1842 still isn't here. The page said Tuesday." },
-      {
-        from: "Agent",
-        text: "1842 left the warehouse yesterday and is out for delivery today. If it isn't with you by 6pm, I'll hand this to the team with the tracking note already on it.",
-      },
-      { from: "Customer", text: "Ok. Can I change the address if I'm not home?" },
-      {
-        from: "Agent",
-        text: "Not once it's on the van. If you miss it, reply here and I'll book a redelivery. I won't guess a new address.",
-      },
-    ],
-  },
-  {
-    value: "web",
-    label: "Web",
-    icon: GlobeIcon,
-    role: "Customer care",
-    messages: [
-      { from: "Customer", text: "It arrived. Which setting should I start on?" },
-      {
-        from: "Agent",
-        text: "Low for the first two uses. If it smells hot or stops mid-cycle, turn it off and tell me. I'll get a person, not a guess.",
-      },
-      { from: "Customer", text: "Fine. Will someone check that I actually got it going?" },
-      {
-        from: "Agent",
-        text: "I'll message you Friday and ask how the first uses went. You can ignore it if everything's fine.",
-      },
-    ],
-  },
-];
+function nextChannel(current: ChannelId) {
+  const index = channelThreads.findIndex((channel) => channel.value === current);
+  return channelThreads[(index + 1) % channelThreads.length].value;
+}
 
 export function ChannelDemo() {
+  const [channel, setChannel] = useState<ChannelId>("whatsapp");
+  const [held, setHeld] = useState(false);
+  const [autoplay, setAutoplay] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setAutoplay(!media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  function release(event: FocusEvent<HTMLElement> | MouseEvent<HTMLElement>) {
+    const next = event.relatedTarget;
+    if (next instanceof Node && event.currentTarget.contains(next)) return;
+    setHeld(false);
+  }
+
   return (
-    <div className="flex flex-col gap-3">
-      <Card>
-        <CardContent>
-          <Tabs defaultValue="whatsapp">
-            <TabsList className="w-full max-w-full overflow-x-auto">
-              {channels.map((channel) => {
-                const Icon = channel.icon;
-                return (
-                  <TabsTrigger key={channel.value} value={channel.value} className="flex-1">
-                    <Icon data-icon="inline-start" />
-                    {channel.label}
-                  </TabsTrigger>
-                );
-              })}
-            </TabsList>
-            {channels.map((channel) => (
-              <TabsContent key={channel.value} value={channel.value} className="flex flex-col gap-4">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-sm font-medium">{channel.label}</p>
-                  <Badge variant="secondary">{channel.role} · Example</Badge>
-                </div>
-                <Thread
-                  label={`${channel.role} on ${channel.label}`}
-                  messages={channel.messages}
-                />
-              </TabsContent>
+    <Card
+      className="shadow-xs ring-border"
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={release}
+      onFocusCapture={() => setHeld(true)}
+      onBlurCapture={release}
+    >
+      <CardContent>
+        <Tabs
+          value={channel}
+          onValueChange={(value) => setChannel(value as ChannelId)}
+        >
+          <TabsList className="h-11! w-full">
+            {channelThreads.map((item) => (
+              <TabsTrigger
+                key={item.value}
+                value={item.value}
+                className="flex-1 cursor-pointer transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brand/40"
+              >
+                <ChannelIcon channel={item.value} className="size-5" />
+                {item.label}
+                {autoplay && item.value === channel ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-1.5 bottom-0.5 h-0.5 overflow-hidden rounded-full bg-foreground/15"
+                  >
+                    <span
+                      className="block h-full w-full origin-left bg-foreground animate-[channel-tab-progress_3s_linear_forwards]"
+                      style={{ animationPlayState: held ? "paused" : "running" }}
+                      onAnimationEnd={(event) => {
+                        if (!event.currentTarget.isConnected) return;
+                        if (event.animationName !== "channel-tab-progress") return;
+                        setChannel((current) => nextChannel(current));
+                      }}
+                    />
+                  </span>
+                ) : null}
+              </TabsTrigger>
             ))}
-          </Tabs>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>Reminders, same chat</CardTitle>
-          <CardAction>
-            <Badge variant="outline">Example</Badge>
-          </CardAction>
-        </CardHeader>
-        <CardContent>
-          <Thread
-            label="Reminder sample"
-            messages={[
-              { from: "Customer", text: "Can we move Thursday's 4pm?" },
-              {
-                from: "Agent",
-                text: "Thursday 4pm is released. I have Friday 11am or Monday 2pm. Which should I book?",
-              },
-            ]}
-          />
-        </CardContent>
-      </Card>
-    </div>
+          </TabsList>
+          {channelThreads.map((channel) => (
+            <TabsContent key={channel.value} value={channel.value} className="flex flex-col gap-4 pt-2">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <ChannelIcon channel={channel.value} />
+                  <div className="flex min-w-0 flex-col">
+                    <p className="text-sm font-medium">Actionpackd Agent</p>
+                    <p className="inline-flex items-center gap-1.5 font-mono text-xs text-caption">
+                      <span aria-hidden="true" className="size-1.5 rounded-full bg-status-online" />
+                      {channel.status}
+                    </p>
+                  </div>
+                </div>
+                <Badge variant="outline">{channel.role}</Badge>
+              </div>
+              <Thread
+                label={`${channel.role} on ${channel.label}`}
+                tone={channel.value}
+                messages={channel.messages}
+              />
+              <Badge variant="outline" className="h-auto max-w-full overflow-visible px-2.5 py-1 whitespace-normal">
+                <CheckIcon data-icon="inline-start" />
+                {channel.confirmation}
+              </Badge>
+            </TabsContent>
+          ))}
+        </Tabs>
+      </CardContent>
+    </Card>
   );
 }

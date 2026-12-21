@@ -32,7 +32,7 @@ export function Footer() {
               Book the audit. Fifteen minutes, one workflow, a demo on your channel.
             </p>
           </div>
-          <BookButton />
+          <BookButton className="self-start" />
         </div>
       </section>
       <footer>
@@ -47,7 +47,7 @@ export function Footer() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="w-fit rounded-sm text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring"
+                  className="w-fit cursor-pointer rounded-sm text-sm text-muted-foreground outline-none transition-colors duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand/40"
                 >
                   {link.label}
                 </a>
@@ -58,7 +58,7 @@ export function Footer() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="w-fit rounded-sm text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring"
+                  className="w-fit cursor-pointer rounded-sm text-sm text-muted-foreground outline-none transition-colors duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand/40"
                 >
                   {link.label}
                 </a>

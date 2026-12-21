@@ -1,3 +1,10 @@
+import {
+  BadgeDollarSignIcon,
+  BellIcon,
+  HeartHandshakeIcon,
+  LifeBuoyIcon,
+  type LucideIcon,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -9,9 +16,16 @@ import {
 import { Thread } from "@/components/landing/Thread";
 import { Section, SectionIntro } from "@/components/landing/SectionIntro";
 
-const agents = [
+const agents: {
+  name: string;
+  icon: LucideIcon;
+  kills: string;
+  handles: string[];
+  messages: { from: "Customer" | "Agent"; text: string }[];
+}[] = [
   {
     name: "Sales",
+    icon: BadgeDollarSignIcon,
     kills: "Leads that ask one question and never hear back.",
     handles: [
       "Answers product and price questions from what you actually sell",
@@ -28,6 +42,7 @@ const agents = [
   },
   {
     name: "Support",
+    icon: LifeBuoyIcon,
     kills: "The same status and policy questions eating the day.",
     handles: [
       "Looks up order, booking, and delivery status",
@@ -44,6 +59,7 @@ const agents = [
   },
   {
     name: "Customer care",
+    icon: HeartHandshakeIcon,
     kills: "Silence after the purchase, then a surprise complaint.",
     handles: [
       "Checks in after delivery or the first appointment",
@@ -60,6 +76,7 @@ const agents = [
   },
   {
     name: "Reminders",
+    icon: BellIcon,
     kills: "Forgotten appointments, quiet renewals, and unpaid invoices.",
     handles: [
       "Sends appointment reminders and an easy way to reschedule",
@@ -86,27 +103,33 @@ export function AgentsSection() {
         Each agent has a job, a short list of what it will handle, and a line it will not cross. You can start with one.
       </SectionIntro>
       <div className="grid gap-4 md:grid-cols-2">
-        {agents.map((agent) => (
-          <Card key={agent.name} className="h-full">
-            <CardHeader>
-              <Badge variant="secondary">{agent.name}</Badge>
-              <CardTitle>
-                <h3>{agent.name} agent</h3>
-              </CardTitle>
-              <CardDescription>{agent.kills}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-4">
-              <ul className="flex flex-col gap-2">
-                {agent.handles.map((item) => (
-                  <li key={item} className="text-sm leading-6 text-pretty">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <Thread label={`${agent.name} sample`} messages={agent.messages} />
-            </CardContent>
-          </Card>
-        ))}
+        {agents.map((agent) => {
+          const Icon = agent.icon;
+          return (
+            <Card key={agent.name} className="h-full shadow-xs ring-border">
+              <CardHeader>
+                <Badge variant="secondary">
+                  <Icon data-icon="inline-start" />
+                  {agent.name}
+                </Badge>
+                <CardTitle>
+                  <h3>{agent.name} agent</h3>
+                </CardTitle>
+                <CardDescription>{agent.kills}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-4">
+                <ul className="flex flex-col gap-2">
+                  {agent.handles.map((item) => (
+                    <li key={item} className="text-sm leading-6 text-pretty">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Thread label={`${agent.name} sample`} messages={agent.messages} />
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
     </Section>
   );

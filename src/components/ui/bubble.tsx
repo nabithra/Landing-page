@@ -33,6 +33,14 @@ const bubbleVariants = cva(
           "border-none *:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted/50",
         destructive:
           "*:data-[slot=bubble-content]:bg-destructive/10 *:data-[slot=bubble-content]:text-destructive dark:*:data-[slot=bubble-content]:bg-destructive/20 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/20 dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/30",
+        agent:
+          "*:data-[slot=bubble-content]:bg-bubble-agent *:data-[slot=bubble-content]:text-foreground",
+        whatsapp:
+          "*:data-[slot=bubble-content]:bg-bubble-whatsapp *:data-[slot=bubble-content]:text-foreground",
+        instagram:
+          "*:data-[slot=bubble-content]:bg-bubble-instagram *:data-[slot=bubble-content]:text-foreground",
+        web:
+          "*:data-[slot=bubble-content]:bg-bubble-web *:data-[slot=bubble-content]:text-foreground",
       },
     },
     defaultVariants: {

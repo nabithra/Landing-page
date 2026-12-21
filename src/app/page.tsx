@@ -1,5 +1,6 @@
 import { AgentsSection } from "@/components/landing/AgentsSection";
 import { ChannelsSection } from "@/components/landing/ChannelsSection";
+import { DemoVideoSection } from "@/components/landing/DemoVideoSection";
 import { FaqSection } from "@/components/landing/FaqSection";
 import { Footer } from "@/components/landing/Footer";
 import { Hero } from "@/components/landing/Hero";
@@ -15,6 +16,7 @@ export default function Home() {
       <Navbar />
       <main id="content">
         <Hero />
+        <DemoVideoSection />
         <ProblemSolution />
         <AgentsSection />
         <ChannelsSection />

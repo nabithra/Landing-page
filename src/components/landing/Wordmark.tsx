@@ -10,14 +10,7 @@ export function Wordmark({ className }: { className?: string }) {
         width={949}
         height={185}
         priority
-        className="h-6 w-auto dark:hidden"
-      />
-      <Image
-        src="/actionpackd-wordmark-white.png"
-        alt=""
-        width={718}
-        height={142}
-        className="hidden h-6 w-auto dark:block"
+        className="h-6 w-auto"
       />
     </span>
   );
