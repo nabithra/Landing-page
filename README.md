@@ -9,6 +9,7 @@ Public site for [Actionpackd](https://actionpackd.com).
 - Tailwind CSS 4
 - [shadcn/ui](https://ui.shadcn.com) with the `base-nova` preset (Base UI, neutral theme, Lucide)
 - Plus Jakarta Sans for UI, Geist Mono for eyebrows, step numbers, and timestamps
+- [Motion](https://motion.dev) for short, compositor-friendly entrance, scroll, and hover animations (`motion/react`)
 - One light theme. Page canvas `#F8FAFC`, cards `#FFFFFF`, ink `#0F172A`
 
 ## Requirements

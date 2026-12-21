@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 export function Section({
@@ -31,7 +32,7 @@ export function SectionIntro({
   children: ReactNode;
 }) {
   return (
-    <div className="flex max-w-2xl flex-col gap-3">
+    <Reveal className="flex max-w-2xl flex-col gap-3">
       <p className="font-mono text-xs font-medium text-caption">{eyebrow}</p>
       <h2 className="text-3xl font-semibold tracking-tight text-balance md:text-4xl">
         {title}
@@ -39,6 +40,6 @@ export function SectionIntro({
       <p className="text-base leading-7 text-pretty text-muted-foreground md:text-lg md:leading-8">
         {children}
       </p>
-    </div>
+    </Reveal>
   );
 }

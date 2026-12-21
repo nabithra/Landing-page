@@ -1,4 +1,5 @@
 import { Section, SectionIntro } from "@/components/landing/SectionIntro";
+import { Reveal } from "@/components/motion/reveal";
 
 const leaks = [
   {
@@ -44,7 +45,12 @@ export function ProblemSolution() {
           </SectionIntro>
           <ol className="flex flex-col gap-6">
             {leaks.map((leak, index) => (
-              <li key={leak.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3">
+              <Reveal
+                as="li"
+                key={leak.title}
+                delay={index * 0.05}
+                className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3"
+              >
                 <span className="pt-0.5 font-mono text-sm text-caption">
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -52,7 +58,7 @@ export function ProblemSolution() {
                   <h3 className="text-base font-medium">{leak.title}</h3>
                   <p className="text-sm leading-6 text-pretty text-muted-foreground">{leak.body}</p>
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>
@@ -62,26 +68,30 @@ export function ProblemSolution() {
           Generic chatbots trap people in menus and give up. Actionpackd builds an agent around your business, then runs that same agent wherever customers already write to you.
         </SectionIntro>
         <div className="grid gap-10 md:grid-cols-2">
-          <div className="flex flex-col gap-4">
-            <h3 className="text-base font-medium">What people ignore</h3>
-            <ul className="flex flex-col gap-3">
-              {fails.map((item) => (
-                <li key={item} className="text-sm leading-6 text-pretty text-muted-foreground">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex flex-col gap-4">
-            <h3 className="text-base font-medium">What we put in place</h3>
-            <ul className="flex flex-col gap-3">
-              {works.map((item) => (
-                <li key={item} className="text-sm leading-6 text-pretty">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Reveal>
+            <div className="flex flex-col gap-4">
+              <h3 className="text-base font-medium">What people ignore</h3>
+              <ul className="flex flex-col gap-3">
+                {fails.map((item) => (
+                  <li key={item} className="text-sm leading-6 text-pretty text-muted-foreground">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="flex flex-col gap-4">
+              <h3 className="text-base font-medium">What we put in place</h3>
+              <ul className="flex flex-col gap-3">
+                {works.map((item) => (
+                  <li key={item} className="text-sm leading-6 text-pretty">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </div>
       </Section>
     </>

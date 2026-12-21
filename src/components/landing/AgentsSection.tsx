@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/card";
 import { Thread } from "@/components/landing/Thread";
 import { Section, SectionIntro } from "@/components/landing/SectionIntro";
+import { Reveal } from "@/components/motion/reveal";
 
 const agents: {
   name: string;
@@ -103,31 +104,33 @@ export function AgentsSection() {
         Each agent has a job, a short list of what it will handle, and a line it will not cross. You can start with one.
       </SectionIntro>
       <div className="grid gap-4 md:grid-cols-2">
-        {agents.map((agent) => {
+        {agents.map((agent, index) => {
           const Icon = agent.icon;
           return (
-            <Card key={agent.name} className="h-full shadow-xs ring-border">
-              <CardHeader>
-                <Badge variant="secondary">
-                  <Icon data-icon="inline-start" />
-                  {agent.name}
-                </Badge>
-                <CardTitle>
-                  <h3>{agent.name} agent</h3>
-                </CardTitle>
-                <CardDescription>{agent.kills}</CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-4">
-                <ul className="flex flex-col gap-2">
-                  {agent.handles.map((item) => (
-                    <li key={item} className="text-sm leading-6 text-pretty">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <Thread label={`${agent.name} sample`} messages={agent.messages} />
-              </CardContent>
-            </Card>
+            <Reveal key={agent.name} delay={index * 0.06} lift className="h-full">
+              <Card className="h-full shadow-xs ring-border">
+                <CardHeader>
+                  <Badge variant="secondary">
+                    <Icon data-icon="inline-start" />
+                    {agent.name}
+                  </Badge>
+                  <CardTitle>
+                    <h3>{agent.name} agent</h3>
+                  </CardTitle>
+                  <CardDescription>{agent.kills}</CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                  <ul className="flex flex-col gap-2">
+                    {agent.handles.map((item) => (
+                      <li key={item} className="text-sm leading-6 text-pretty">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <Thread label={`${agent.name} sample`} messages={agent.messages} />
+                </CardContent>
+              </Card>
+            </Reveal>
           );
         })}
       </div>

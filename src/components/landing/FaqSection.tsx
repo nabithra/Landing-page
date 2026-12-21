@@ -7,6 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Section, SectionIntro } from "@/components/landing/SectionIntro";
+import { Reveal } from "@/components/motion/reveal";
 
 const faqs = [
   {
@@ -54,17 +55,23 @@ export function FaqSection() {
         If your question is not here, bring it to the audit. Fifteen minutes is enough to say whether an agent should touch that workflow.
       </SectionIntro>
       <Accordion className="max-w-3xl">
-        {faqs.map((item) => (
-          <AccordionItem key={item.value} value={item.value}>
-            <AccordionTrigger className="cursor-pointer py-4 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brand/40">
-              {item.question}
-            </AccordionTrigger>
-            <AccordionContent>
-              <p className="max-w-2xl text-sm leading-6 text-pretty text-muted-foreground">
-                {item.answer}
-              </p>
-            </AccordionContent>
-          </AccordionItem>
+        {faqs.map((item, index) => (
+          <Reveal
+            key={item.value}
+            delay={index * 0.04}
+            className="border-b border-border last:border-b-0"
+          >
+            <AccordionItem value={item.value} className="border-b-0">
+              <AccordionTrigger className="cursor-pointer py-4 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brand/40">
+                {item.question}
+              </AccordionTrigger>
+              <AccordionContent>
+                <p className="max-w-2xl text-sm leading-6 text-pretty text-muted-foreground">
+                  {item.answer}
+                </p>
+              </AccordionContent>
+            </AccordionItem>
+          </Reveal>
         ))}
       </Accordion>
     </Section>

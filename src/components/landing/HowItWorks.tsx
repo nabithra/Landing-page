@@ -1,4 +1,5 @@
 import { Section, SectionIntro } from "@/components/landing/SectionIntro";
+import { Reveal } from "@/components/motion/reveal";
 
 const steps = [
   {
@@ -23,13 +24,13 @@ export function HowItWorks() {
       </SectionIntro>
       <ol className="grid gap-8 md:grid-cols-3">
         {steps.map((step, index) => (
-          <li key={step.title} className="flex flex-col gap-3">
+          <Reveal as="li" key={step.title} delay={index * 0.06} className="flex flex-col gap-3">
             <span className="font-mono text-sm text-caption">
               {String(index + 1).padStart(2, "0")}
             </span>
             <h3 className="text-base font-medium">{step.title}</h3>
             <p className="text-sm leading-6 text-pretty text-muted-foreground">{step.body}</p>
-          </li>
+          </Reveal>
         ))}
       </ol>
     </Section>
