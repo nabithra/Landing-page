@@ -1,15 +1,15 @@
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon, MessageCircleIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BOOKING_URL } from "@/lib/config";
+import { BOOKING_URL, WHATSAPP_URL } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 export function BookButton({
   children = "Book a free audit",
-  variant = "default",
+  variant = "brand",
   className,
 }: {
   children?: string;
-  variant?: "default" | "secondary" | "outline";
+  variant?: "brand" | "secondary" | "outline";
   className?: string;
 }) {
   const external = BOOKING_URL.startsWith("http");
@@ -18,19 +18,53 @@ export function BookButton({
     <Button
       variant={variant}
       size="lg"
-      className={cn("h-11 px-4", className)}
+      className={cn("h-11 w-fit px-4", className)}
       nativeButton={false}
       render={
         <a
           href={BOOKING_URL}
-          {...(external
-            ? { target: "_blank", rel: "noopener noreferrer" }
-            : {})}
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         />
       }
     >
       {children}
       <ArrowRightIcon data-icon="inline-end" />
+    </Button>
+  );
+}
+
+export function WhatsAppButton({
+  children = "Try our WhatsApp agent",
+  className,
+  hideWhenEmpty = false,
+}: {
+  children?: string;
+  className?: string;
+  hideWhenEmpty?: boolean;
+}) {
+  if (hideWhenEmpty && !WHATSAPP_URL) return null;
+
+  const external = WHATSAPP_URL.startsWith("http");
+  const ready = WHATSAPP_URL.length > 0;
+
+  return (
+    <Button
+      variant="outline"
+      size="lg"
+      className={cn("h-11 w-fit px-4", className)}
+      disabled={!ready}
+      nativeButton={!ready}
+      render={
+        ready ? (
+          <a
+            href={WHATSAPP_URL}
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          />
+        ) : undefined
+      }
+    >
+      <MessageCircleIcon data-icon="inline-start" />
+      {children}
     </Button>
   );
 }

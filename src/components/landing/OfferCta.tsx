@@ -1,7 +1,4 @@
-import { MessageCircleIcon } from "lucide-react";
-import { BookButton } from "@/components/landing/BookButton";
-import { Button } from "@/components/ui/button";
-import { WHATSAPP_URL } from "@/lib/config";
+import { BookButton, WhatsAppButton } from "@/components/landing/BookButton";
 
 const steps = [
   "You pick a time.",
@@ -10,9 +7,6 @@ const steps = [
 ];
 
 export function OfferCta() {
-  const whatsapp = WHATSAPP_URL.length > 0;
-  const external = WHATSAPP_URL.startsWith("http");
-
   return (
     <section id="book" className="scroll-mt-20 bg-primary text-primary-foreground">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-16 md:px-6 md:py-20">
@@ -39,26 +33,8 @@ export function OfferCta() {
         </ol>
         <div className="flex flex-col items-start gap-3">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <BookButton variant="secondary">Book a free audit</BookButton>
-            {whatsapp ? (
-              <Button
-                variant="outline"
-                size="lg"
-                className="h-11 px-4"
-                nativeButton={false}
-                render={
-                  <a
-                    href={WHATSAPP_URL}
-                    {...(external
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                  />
-                }
-              >
-                <MessageCircleIcon data-icon="inline-start" />
-                Message us on WhatsApp
-              </Button>
-            ) : null}
+            <BookButton>Book a free audit</BookButton>
+            <WhatsAppButton hideWhenEmpty>Message us on WhatsApp</WhatsAppButton>
           </div>
           <p className="text-sm text-primary-foreground/70">[TODO: booking link]</p>
         </div>

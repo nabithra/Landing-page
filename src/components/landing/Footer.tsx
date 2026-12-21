@@ -32,7 +32,7 @@ export function Footer() {
               Book the audit. Fifteen minutes, one workflow, a demo on your channel.
             </p>
           </div>
-          <BookButton />
+          <BookButton className="self-start" />
         </div>
       </section>
       <footer>
