@@ -1,5 +1,6 @@
 import { ArrowRightIcon } from "lucide-react";
 import { ChannelIcon } from "@/components/landing/ChannelIcon";
+import { Pressable } from "@/components/motion/pressable";
 import { Button } from "@/components/ui/button";
 import { BOOKING_URL, WHATSAPP_URL } from "@/lib/config";
 import { cn } from "@/lib/utils";
@@ -16,21 +17,23 @@ export function BookButton({
   const external = BOOKING_URL.startsWith("http");
 
   return (
-    <Button
-      variant={variant}
-      size="lg"
-      className={cn("h-11 w-fit px-4", className)}
-      nativeButton={false}
-      render={
-        <a
-          href={BOOKING_URL}
-          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        />
-      }
-    >
-      {children}
-      <ArrowRightIcon data-icon="inline-end" />
-    </Button>
+    <Pressable className={cn("w-fit", className)}>
+      <Button
+        variant={variant}
+        size="lg"
+        className={cn("h-11 w-fit px-4", className)}
+        nativeButton={false}
+        render={
+          <a
+            href={BOOKING_URL}
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          />
+        }
+      >
+        {children}
+        <ArrowRightIcon data-icon="inline-end" />
+      </Button>
+    </Pressable>
   );
 }
 
@@ -48,7 +51,7 @@ export function WhatsAppButton({
   const external = WHATSAPP_URL.startsWith("http");
   const ready = WHATSAPP_URL.length > 0;
 
-  return (
+  const button = (
     <Button
       variant="outline"
       size="lg"
@@ -68,4 +71,8 @@ export function WhatsAppButton({
       {children}
     </Button>
   );
+
+  if (!ready) return button;
+
+  return <Pressable className={cn("w-fit", className)}>{button}</Pressable>;
 }

@@ -1,4 +1,5 @@
 import type { ChannelId } from "@/components/landing/ChannelIcon";
+import { BubbleEntrance } from "@/components/motion/bubble-entrance";
 import { Bubble, BubbleContent } from "@/components/ui/bubble";
 import {
   Message,
@@ -16,33 +17,55 @@ export type ThreadMessage = {
   time?: string;
 };
 
+function ThreadMessageView({
+  message,
+  tone,
+}: {
+  message: ThreadMessage;
+  tone: ThreadTone;
+}) {
+  const agent = message.from === "Agent";
+  const align = agent ? "end" : "start";
+
+  return (
+    <Message align={align}>
+      <MessageContent className="gap-1">
+        <MessageHeader>{message.from}</MessageHeader>
+        <Bubble variant={agent ? tone : "muted"} align={align}>
+          <BubbleContent>{message.text}</BubbleContent>
+        </Bubble>
+        {message.time ? (
+          <MessageFooter className="font-mono text-caption">{message.time}</MessageFooter>
+        ) : null}
+      </MessageContent>
+    </Message>
+  );
+}
+
 export function Thread({
   label,
   messages,
   tone = "agent",
+  stagger = false,
 }: {
   label: string;
   messages: ThreadMessage[];
   tone?: ThreadTone;
+  stagger?: boolean;
 }) {
   return (
     <MessageGroup aria-label={label} className="gap-3">
       {messages.map((message, index) => {
-        const agent = message.from === "Agent";
-        const align = agent ? "end" : "start";
+        const key = `${message.from}-${index}`;
+
+        if (!stagger) {
+          return <ThreadMessageView key={key} message={message} tone={tone} />;
+        }
 
         return (
-          <Message key={`${message.from}-${index}`} align={align}>
-            <MessageContent className="gap-1">
-              <MessageHeader>{message.from}</MessageHeader>
-              <Bubble variant={agent ? tone : "muted"} align={align}>
-                <BubbleContent>{message.text}</BubbleContent>
-              </Bubble>
-              {message.time ? (
-                <MessageFooter className="font-mono text-caption">{message.time}</MessageFooter>
-              ) : null}
-            </MessageContent>
-          </Message>
+          <BubbleEntrance key={key} index={index}>
+            <ThreadMessageView message={message} tone={tone} />
+          </BubbleEntrance>
         );
       })}
     </MessageGroup>

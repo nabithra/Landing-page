@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/card";
 import { ChannelIcon, type ChannelId } from "@/components/landing/ChannelIcon";
 import { Section, SectionIntro } from "@/components/landing/SectionIntro";
+import { Reveal } from "@/components/motion/reveal";
 
 const coverage: { id: ChannelId; title: string; body: string }[] = [
   {
@@ -35,18 +36,20 @@ export function ChannelsSection() {
         The agent does not restart the conversation because the customer switched apps. When a question is outside the rules you set, your team gets the chat with what was already said.
       </SectionIntro>
       <div className="grid gap-4 md:grid-cols-3">
-        {coverage.map((item) => (
-          <Card key={item.id} className="shadow-xs ring-border">
-            <CardHeader>
-              <CardTitle>
-                <h3 className="flex items-center gap-2.5">
-                  <ChannelIcon channel={item.id} className="size-8" />
-                  {item.title}
-                </h3>
-              </CardTitle>
-              <CardDescription>{item.body}</CardDescription>
-            </CardHeader>
-          </Card>
+        {coverage.map((item, index) => (
+          <Reveal key={item.id} delay={index * 0.06} lift className="h-full">
+            <Card className="h-full shadow-xs ring-border">
+              <CardHeader>
+                <CardTitle>
+                  <h3 className="flex items-center gap-2.5">
+                    <ChannelIcon channel={item.id} className="size-8" />
+                    {item.title}
+                  </h3>
+                </CardTitle>
+                <CardDescription>{item.body}</CardDescription>
+              </CardHeader>
+            </Card>
+          </Reveal>
         ))}
       </div>
     </Section>
