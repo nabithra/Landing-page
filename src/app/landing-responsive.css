@@ -1,0 +1,83 @@
+@media (width >= 1440px) {
+  .hero {
+    gap: 80px;
+    padding-block: 85px 75px;
+  }
+
+  .photo-wrap {
+    height: 490px;
+  }
+}
+
+@media (width <= 1000px) {
+  .container {
+    width: calc(100% - 64px);
+  }
+
+  .header-nav {
+    display: none;
+  }
+
+  .hero,
+  .video-layout {
+    gap: 35px;
+  }
+
+  .video-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .video-stage video {
+    width: min(100%, 400px);
+  }
+
+  .hero-visual {
+    padding-left: 12px;
+  }
+
+  .floating-chat {
+    left: -8px;
+    width: 310px;
+  }
+
+  .photo-wrap {
+    height: 430px;
+  }
+
+  .hero h1 {
+    font-size: 52px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .hero-checks {
+    gap: 12px;
+  }
+
+  .demo-section {
+    gap: 40px;
+  }
+
+  .agent-card {
+    padding: 23px;
+  }
+
+  .agent-card h3 {
+    font-size: 23px;
+  }
+
+  .promise-inner > * > div {
+    gap: 7px;
+    font-size: 14px;
+  }
+
+  .faq-section {
+    gap: 40px;
+  }
+
+  .collection-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -24,10 +24,10 @@ export function Reveal({
   return (
     <Component
       className={className}
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={revealViewport}
-      transition={{ duration: 0.45, ease: easeOut, delay }}
+      transition={{ duration: 0.7, ease: easeOut, delay }}
     >
       {lift ? (
         <motion.div

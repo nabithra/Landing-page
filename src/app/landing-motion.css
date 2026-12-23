@@ -1,0 +1,106 @@
+.hero-visual {
+  animation: visual-arrive 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.photo-wrap img {
+  animation: photo-settle 14s ease-out both;
+}
+
+.floating-chat {
+  animation:
+    chat-arrive 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both,
+    chat-float 5.5s ease-in-out 1.5s infinite;
+}
+
+.bubble-slot {
+  max-width: 85%;
+}
+
+.bubble-slot.outgoing {
+  align-self: flex-end;
+}
+
+.bubble-slot.incoming {
+  align-self: flex-start;
+}
+
+.bubble-slot .bubble {
+  max-width: 100%;
+}
+
+.chat-date-slot {
+  align-self: center;
+}
+
+.collection-frame {
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.collection-frame img {
+  transition: transform 0.7s ease;
+}
+
+
+@keyframes visual-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes photo-settle {
+  from {
+    transform: scale(1.08);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes chat-arrive {
+  from {
+    opacity: 0;
+    transform: rotate(-3deg) translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(-3deg) translateY(0);
+  }
+}
+
+@keyframes chat-float {
+  0%,
+  100% {
+    transform: rotate(-3deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(-3deg) translateY(-7px);
+  }
+}
+
+@media (hover: hover) {
+  .collection-grid figure:hover .collection-frame img {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual,
+  .photo-wrap img,
+  .floating-chat {
+    animation: none;
+  }
+
+  .collection-grid figure:hover .collection-frame img {
+    transform: none;
+  }
+}

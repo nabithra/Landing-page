@@ -1,0 +1,279 @@
+@media (width <= 700px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .header-inner {
+    height: 75px;
+  }
+
+  html {
+    scroll-padding-top: 92px;
+  }
+
+  .brand img,
+  .site-footer .brand img {
+    width: 155px;
+  }
+
+  .cta-compact {
+    gap: 6px;
+    min-height: 38px;
+    padding: 9px;
+    font-size: 13px;
+  }
+
+  .cta-compact > svg {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-top: 38px;
+    padding-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 11vw, 56px);
+  }
+
+  .hero-copy {
+    max-width: 480px;
+  }
+
+  .hero-lead {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .hero-description {
+    font-size: 17px;
+  }
+
+  .hero-checks {
+    gap: 12px;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+
+  .hero-visual {
+    padding-bottom: 38px;
+    padding-left: 15px;
+  }
+
+  .photo-wrap {
+    height: 390px;
+    border-top-left-radius: 75px;
+  }
+
+  .floating-chat {
+    bottom: 45px;
+    left: 0;
+    width: 310px;
+  }
+
+  .visual-label {
+    bottom: 1px;
+  }
+
+  .promise-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-block: 20px;
+  }
+
+  .promise-inner > * > div {
+    justify-content: flex-start;
+    padding-left: 15px;
+    font-size: 15px;
+  }
+
+  .promise-inner > * + * {
+    border-left: 0;
+  }
+
+  .section {
+    padding-block: 55px;
+  }
+
+  h2 {
+    font-size: 36px;
+    letter-spacing: -1.2px;
+  }
+
+  .collection-heading h2 {
+    font-size: 32px;
+  }
+
+  .collection-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .pain-grid,
+  .agent-grid,
+  .video-layout,
+  .steps-grid,
+  .comparison-grid,
+  .faq-section,
+  .demo-section {
+    grid-template-columns: 1fr;
+  }
+
+  .pain-grid,
+  .agent-grid {
+    gap: 15px;
+  }
+
+  .pain-card {
+    padding: 24px;
+  }
+
+  .pain-card p {
+    max-width: none;
+    font-size: 16px;
+  }
+
+  .pain-card h3 {
+    font-size: 23px;
+  }
+
+  .pain-bottom {
+    line-height: 1.9;
+  }
+
+  .agent-card {
+    padding: 27px;
+  }
+
+  .agent-card h3 {
+    font-size: 27px;
+  }
+
+  .agent-icon {
+    margin-bottom: 18px;
+  }
+
+  .agent-card p {
+    font-size: 16px;
+  }
+
+  .owner-note {
+    align-items: flex-start;
+  }
+
+  .owner-note svg {
+    margin-top: 14px;
+  }
+
+  .demo-section,
+  .video-layout {
+    gap: 28px;
+  }
+
+  .conversation {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .bubble {
+    font-size: 16px;
+  }
+
+  .steps-grid {
+    gap: 24px;
+  }
+
+  .steps-grid p {
+    max-width: 310px;
+    margin-inline: auto;
+  }
+
+  .comparison-grid {
+    gap: 18px;
+  }
+
+  .comparison-card {
+    padding: 26px;
+  }
+
+  .comparison-card p {
+    font-size: 16px;
+  }
+
+  .faq-section {
+    gap: 22px;
+  }
+
+  .faq-list summary {
+    font-size: 17px;
+  }
+
+  .final-inner {
+    padding-block: 50px 35px;
+  }
+
+  .final-inner h2 {
+    font-size: 38px;
+  }
+
+  .site-footer {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .site-footer > span {
+    font-size: 12px;
+  }
+
+  .site-footer > span:nth-child(2) {
+    display: none;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 1.4px;
+  }
+
+  .video-stage {
+    padding: 20px 16px;
+  }
+
+  .video-stage video {
+    width: min(100%, 360px);
+  }
+
+  .mini-message {
+    font-size: 13px;
+  }
+
+  .floating-chat-header strong {
+    font-size: 14px;
+  }
+}
+
+@media (width <= 360px) {
+  .brand img {
+    width: 130px;
+  }
+
+  .cta-compact {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

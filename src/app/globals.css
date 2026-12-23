@@ -1,107 +1,81 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-
-@custom-variant dark (&:is(.dark *));
+@import "./landing-hero.css";
+@import "./landing-sections.css";
+@import "./landing-chat.css";
+@import "./landing-close.css";
+@import "./landing-responsive.css";
+@import "./landing-mobile.css";
+@import "./landing-motion.css";
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-heading: var(--font-sans);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
-  --color-brand: var(--brand);
-  --color-brand-hover: var(--brand-hover);
-  --color-brand-foreground: var(--brand-foreground);
-  --color-caption: var(--caption);
-  --color-whatsapp: var(--whatsapp);
-  --color-whatsapp-hover: var(--whatsapp-hover);
-  --color-maroon-soft: var(--maroon-soft);
-  --color-chat: var(--chat);
-  --color-chat-top: var(--chat-top);
-  --color-bubble-customer: var(--bubble-customer);
-  --color-bubble-agent: var(--bubble-agent);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
+  --color-primary-foreground: var(--primary-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
+  --color-secondary: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-wine: var(--wine);
+  --color-rose: var(--rose);
+  --color-mint: var(--mint);
+  --color-chat-outgoing: var(--chat-outgoing);
+  --font-sans: var(--font-dm-sans), "DM Sans", sans-serif;
+  --font-serif: var(--font-lora), "Lora", Georgia, serif;
 }
 
 :root {
-  --background: #fbf6ef;
-  --foreground: #2a1a1f;
-  --card: #ffffff;
-  --card-foreground: #2a1a1f;
-  --popover: #ffffff;
-  --popover-foreground: #2a1a1f;
-  --primary: #7a1f3d;
-  --primary-foreground: #ffffff;
-  --secondary: #f6e8ee;
-  --secondary-foreground: #2a1a1f;
-  --muted: #f3ebe3;
-  --muted-foreground: #5c4a50;
-  --accent: #f6e8ee;
-  --accent-foreground: #7a1f3d;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #eadfd4;
-  --input: #eadfd4;
-  --ring: #7a1f3d;
-  --brand: #7a1f3d;
-  --brand-hover: #641832;
-  --brand-foreground: #ffffff;
-  --caption: #5c4a50;
-  --whatsapp: #128c7e;
-  --whatsapp-hover: #0f7468;
-  --maroon-soft: #f6e8ee;
-  --chat: #e5ddd5;
-  --chat-top: #075e54;
-  --bubble-customer: #dcf8c6;
-  --bubble-agent: #ffffff;
-  --radius: 0.875rem;
+  color-scheme: light;
+  --background: oklch(98.1% 0.012 76);
+  --foreground: oklch(26.5% 0.028 30);
+  --primary: oklch(48% 0.075 178);
+  --primary-foreground: oklch(99.5% 0.005 80);
+  --card: oklch(99.8% 0.003 80);
+  --secondary: oklch(94.5% 0.019 70);
+  --muted-foreground: oklch(40.5% 0.022 38);
+  --border: oklch(89.6% 0.017 60);
+  --wine: oklch(40.5% 0.105 12);
+  --rose: oklch(94.9% 0.019 19);
+  --mint: oklch(94.3% 0.024 170);
+  --chat-outgoing: oklch(90.1% 0.054 156);
+  --shadow: oklch(25% 0.035 40 / 0.09);
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
-    color-scheme: light;
-  }
-  h1,
-  h2 {
-    @apply tracking-tight;
-  }
-  :where(a[href], button, [role="tab"], summary) {
-    cursor: pointer;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
 }
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 112px;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+a,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 5px;
+}
+

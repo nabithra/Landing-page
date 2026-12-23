@@ -1,0 +1,47 @@
+import { Clock, MessageCircle, ShoppingBag } from "lucide-react";
+import { Reveal } from "@/components/motion/reveal";
+import { painCards } from "@/lib/content";
+
+const icons = {
+  message: MessageCircle,
+  clock: Clock,
+  bag: ShoppingBag,
+};
+
+export function PainSection() {
+  return (
+    <section className="container section">
+      <Reveal>
+        <div className="section-heading">
+          <p className="eyebrow">THIS IS WHERE THE SALE GOES QUIET</p>
+          <h2>
+            The sale didn’t die on the rack.
+            <br />
+            It died in an <em>unread chat.</em>
+          </h2>
+          <p>Beautiful products. Happy customers in the shop. And a phone that never lets you finish a fitting.</p>
+        </div>
+      </Reveal>
+      <div className="pain-grid">
+        {painCards.map((card, index) => {
+          const Icon = icons[card.icon];
+          return (
+            <Reveal key={card.number} delay={index * 0.08} lift>
+              <article className="pain-card">
+                <Icon size={22} aria-hidden="true" />
+                <span className="pain-number">{card.number}</span>
+                <h3>{card.title}</h3>
+                <p>{card.body}</p>
+              </article>
+            </Reveal>
+          );
+        })}
+      </div>
+      <Reveal delay={0.12}>
+        <p className="pain-bottom">
+          You don’t need longer hours. <strong>You need a first reply that doesn’t wait for you.</strong>
+        </p>
+      </Reveal>
+    </section>
+  );
+}

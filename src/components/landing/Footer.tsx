@@ -1,7 +1,13 @@
+import { Logo } from "@/components/landing/Logo";
+
 export function Footer() {
   return (
-    <footer className="border-t border-border px-5 py-8 text-center text-sm text-muted-foreground">
-      Actionpackd, Chennai · “Demo Boutique” is a sample shop for this page.
+    <footer className="container site-footer">
+      <a className="brand" href="#content" aria-label="Actionpackd">
+        <Logo />
+      </a>
+      <span>Thoughtfully built in Chennai.</span>
+      <span>© 2026 Actionpackd</span>
     </footer>
   );
 }

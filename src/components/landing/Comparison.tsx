@@ -1,0 +1,46 @@
+import { Check, X } from "lucide-react";
+import { Reveal } from "@/components/motion/reveal";
+import { afterItems, beforeItems } from "@/lib/content";
+
+export function Comparison() {
+  return (
+    <section className="container section">
+      <Reveal>
+        <div className="section-heading">
+          <p className="eyebrow">SAME BEAUTIFUL BOUTIQUE. A DIFFERENT KIND OF DAY.</p>
+          <h2>
+            Less chasing.
+            <br />
+            <em>More selling.</em>
+          </h2>
+        </div>
+      </Reveal>
+      <div className="comparison-grid">
+        <Reveal>
+          <article className="comparison-card before">
+            <p className="eyebrow">WITHOUT A HELPING HAND</p>
+            <h3>Your phone runs the day.</h3>
+            {beforeItems.map((item) => (
+              <p key={item}>
+                <X size={16} aria-hidden="true" />
+                {item}
+              </p>
+            ))}
+          </article>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <article className="comparison-card after">
+            <p className="eyebrow">WITH ACTIONPACKD</p>
+            <h3>You get the shop floor back.</h3>
+            {afterItems.map((item) => (
+              <p key={item}>
+                <Check size={16} aria-hidden="true" />
+                {item}
+              </p>
+            ))}
+          </article>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

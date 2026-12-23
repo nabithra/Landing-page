@@ -1,47 +1,59 @@
-import Image from "next/image";
+import { Check, ShieldCheck } from "lucide-react";
+import { HeroVisual } from "@/components/landing/HeroVisual";
 import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
-import { FadeIn } from "@/components/motion/reveal";
-import { ACTIONPACKD_WHATSAPP_DISPLAY } from "@/lib/config";
+import { HeroEntrance } from "@/components/motion/hero-entrance";
+
+const checks = ["Answers after hours", "Sounds like your shop", "You stay in control"];
 
 export function Hero() {
   return (
-    <section id="top" className="scroll-mt-20">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-12 md:grid-cols-2 md:px-6 md:py-16">
-        <div className="flex flex-col items-start gap-5">
-          <FadeIn>
-            <p className="inline-flex rounded-full bg-brand px-3 py-1 text-[13px] font-medium text-brand-foreground">
-              Actionpackd · Chennai
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.06}>
-            <h1 className="text-4xl font-bold text-balance md:text-5xl md:leading-[1.12]">
-              Your boutique, answering customers 24 hours.
-            </h1>
-          </FadeIn>
-          <FadeIn delay={0.12}>
-            <p className="max-w-xl text-base leading-7 text-pretty text-muted-foreground md:text-lg md:leading-8">
-              “Price?” “Size?” “Is this available?” Our agents reply on WhatsApp for you. They share
-              new arrivals, send payment links and remind customers about pickup.
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.18} className="flex w-full flex-col items-start gap-3">
-            <WhatsAppButton size="large" className="w-full sm:w-auto" />
-            <p className="text-sm text-muted-foreground">
-              One tap opens WhatsApp. We reply from {ACTIONPACKD_WHATSAPP_DISPLAY}.
-            </p>
-          </FadeIn>
-        </div>
-        <FadeIn delay={0.12}>
-          <Image
-            src="/kit/hero-phone.webp"
-            alt="Phone showing a boutique WhatsApp chat"
-            width={420}
-            height={747}
-            priority
-            className="mx-auto h-auto w-full max-w-md rounded-[18px]"
-          />
-        </FadeIn>
+    <section className="container hero">
+      <div className="hero-copy">
+        <HeroEntrance delay={0.04}>
+          <p className="eyebrow">
+            <span className="eyebrow-line" aria-hidden="true" />
+            FOR BOUTIQUE OWNERS LOSING SALES ON WHATSAPP
+          </p>
+        </HeroEntrance>
+        <HeroEntrance delay={0.14}>
+          <h1>
+            Keep your boutique
+            <br />
+            selling after
+            <br />
+            <em>closing time.</em>
+          </h1>
+        </HeroEntrance>
+        <HeroEntrance delay={0.24}>
+          <p className="hero-lead">
+            Your next customer should not have to wait until you are free to reply.
+          </p>
+        </HeroEntrance>
+        <HeroEntrance delay={0.32}>
+          <p className="hero-description">
+            A WhatsApp team answers questions, shares your collection, and follows up —
+            while you get back to fittings, fabric, and the customer standing in front of you.
+          </p>
+        </HeroEntrance>
+        <HeroEntrance delay={0.42}>
+          <WhatsAppButton />
+          <p className="cta-note">
+            <ShieldCheck size={14} aria-hidden="true" />
+            See it for your shop. Cost explained before you commit.
+          </p>
+        </HeroEntrance>
+        <HeroEntrance delay={0.52}>
+          <div className="hero-checks">
+            {checks.map((item) => (
+              <span key={item}>
+                <Check size={14} aria-hidden="true" />
+                {item}
+              </span>
+            ))}
+          </div>
+        </HeroEntrance>
       </div>
+      <HeroVisual />
     </section>
   );
 }

@@ -1,25 +1,33 @@
-import { ChatDemo } from "@/components/landing/ChatDemo";
-import { ClosingCta } from "@/components/landing/ClosingCta";
-import { Collection } from "@/components/landing/Collection";
-import { DemoVideo } from "@/components/landing/DemoVideo";
+import { AgentsSection } from "@/components/landing/AgentsSection";
+import { CollectionSection } from "@/components/landing/CollectionSection";
+import { Comparison } from "@/components/landing/Comparison";
+import { DemoSection } from "@/components/landing/DemoSection";
 import { FaqSection } from "@/components/landing/FaqSection";
+import { FinalSection } from "@/components/landing/FinalSection";
 import { Footer } from "@/components/landing/Footer";
+import { Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
-import { Navbar } from "@/components/landing/Navbar";
-import { TeamSection } from "@/components/landing/TeamSection";
+import { PainSection } from "@/components/landing/PainSection";
+import { PromiseStrip } from "@/components/landing/PromiseStrip";
+import { SetupSection } from "@/components/landing/SetupSection";
+import { VideoSection } from "@/components/landing/VideoSection";
 
 export default function Home() {
   return (
     <>
-      <Navbar />
+      <Header />
       <main id="content">
         <Hero />
-        <ChatDemo />
-        <Collection />
-        <TeamSection />
-        <DemoVideo />
+        <PromiseStrip />
+        <PainSection />
+        <AgentsSection />
+        <DemoSection />
+        <CollectionSection />
+        <VideoSection />
+        <SetupSection />
+        <Comparison />
         <FaqSection />
-        <ClosingCta />
+        <FinalSection />
       </main>
       <Footer />
     </>
