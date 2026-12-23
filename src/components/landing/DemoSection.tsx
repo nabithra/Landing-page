@@ -18,7 +18,7 @@ export function DemoSection() {
         </p>
         {demoPoints.map((point) => (
           <div className="demo-point" key={point.number}>
-            <span>{point.number}</span>
+            <span className="demo-number">{point.number}</span>
             <div>
               <h3>{point.title}</h3>
               <p>{point.body}</p>

@@ -46,6 +46,7 @@
   --mint: oklch(94.3% 0.024 170);
   --mark: oklch(88% 0.085 168);
   --tick: oklch(82% 0.21 135);
+  --step-gold: oklch(78% 0.16 75);
   --chat-outgoing: oklch(90.1% 0.054 156);
   --shadow: oklch(25% 0.035 40 / 0.09);
 }

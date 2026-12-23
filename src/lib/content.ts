@@ -51,17 +51,17 @@ export const agentCards = [
 
 export const demoPoints = [
   {
-    number: "01",
+    number: "1",
     title: "Show the piece, don’t just describe it.",
     body: "Share product details from your own collection, in the chat they already opened.",
   },
   {
-    number: "02",
+    number: "2",
     title: "Make the next step obvious.",
     body: "Guide a ready customer from enquiry to payment, without a menu or a delay.",
   },
   {
-    number: "03",
+    number: "3",
     title: "Don’t let “I’ll come tomorrow” go cold.",
     body: "Follow up with a timely pickup reminder, so the sale actually walks back in.",
   },

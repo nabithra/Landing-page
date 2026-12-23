@@ -199,10 +199,25 @@ em {
   line-height: 1.55;
 }
 
-.demo-point > span {
-  padding-top: 2px;
+.demo-point {
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.demo-point > .demo-number {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding-top: 0;
+  border: 3px solid #111;
+  border-radius: 50%;
+  background: var(--step-gold);
+  color: #111;
+  font-family: var(--font-sans);
   font-size: 28px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -258,7 +273,12 @@ em {
     font-size: 18px;
   }
 
-  .demo-point > span,
+  .demo-point > .demo-number {
+    width: 46px;
+    height: 46px;
+    font-size: 24px;
+  }
+
   .demo-point h3 {
     font-size: 24px;
   }
