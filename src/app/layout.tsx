@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Lora } from "next/font/google";
+import { Bebas_Neue, DM_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { PAGE_DESCRIPTION, PAGE_TITLE } from "@/lib/config";
 import "./globals.css";
@@ -10,11 +10,10 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans",
 });
 
-const lora = Lora({
+const bebasNeue = Bebas_Neue({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-lora",
+  weight: "400",
+  variable: "--font-bebas",
 });
 
 export const metadata: Metadata = {
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${lora.variable} h-full antialiased`}>
+    <html lang="en" className={`${dmSans.variable} ${bebasNeue.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <MotionProvider>{children}</MotionProvider>
       </body>

@@ -4,7 +4,8 @@ import { afterItems, beforeItems } from "@/lib/content";
 
 export function Comparison() {
   return (
-    <section className="container section">
+    <section>
+      <div className="container section">
       <Reveal>
         <div className="section-heading">
           <p className="eyebrow">SAME BEAUTIFUL BOUTIQUE. A DIFFERENT KIND OF DAY.</p>
@@ -40,6 +41,7 @@ export function Comparison() {
             ))}
           </article>
         </Reveal>
+      </div>
       </div>
     </section>
   );

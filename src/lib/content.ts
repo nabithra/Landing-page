@@ -162,6 +162,47 @@ export const faqs = [
   },
 ] as const;
 
+export const questionMarquee = [
+  "Price please?",
+  "Is this available?",
+  "Do you have size L?",
+  "Can you send more photos?",
+  "When can I pick it up?",
+] as const;
+
+export const lookbookShots = [
+  {
+    src: "/kit/saree.webp",
+    width: 560,
+    height: 560,
+    alt: "Folded maroon silk saree with a gold border.",
+  },
+  {
+    src: "/kit/blouse.webp",
+    width: 560,
+    height: 560,
+    alt: "Teal embroidered blouse on a wooden hanger.",
+  },
+  {
+    src: "/kit/hero-phone.webp",
+    width: 420,
+    height: 747,
+    alt: "Phone showing boutique saree photos in a WhatsApp chat.",
+  },
+  {
+    src: "/samples/sample-aari-blouse.webp",
+    width: 720,
+    height: 720,
+    alt: "Close-up of gold aari embroidery on a magenta blouse.",
+  },
+  {
+    src: "/kit/kurti.webp",
+    width: 560,
+    height: 560,
+    alt: "Pink embroidered kurti set on a mannequin.",
+  },
+] as const;
+
 export const offerItems = [
   "A live look at how a boutique agent talks on WhatsApp",
   "Sample replies shaped around a shop like yours",

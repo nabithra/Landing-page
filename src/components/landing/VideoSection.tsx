@@ -21,7 +21,9 @@ export function VideoSection() {
           <div className="video-highlights">
             {videoHighlights.map((item) => (
               <span key={item}>
-                <Check size={18} aria-hidden="true" />
+                <span className="tick-badge" aria-hidden="true">
+                  <Check size={15} strokeWidth={3} />
+                </span>
                 {item}
               </span>
             ))}

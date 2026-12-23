@@ -1,0 +1,11 @@
+.mark {
+  padding: 0.02em 0.12em 0.04em;
+  background: var(--mark);
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.pain-card h3 .mark {
+  padding: 0.04em 0.1em 0.02em;
+}

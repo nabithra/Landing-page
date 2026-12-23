@@ -7,8 +7,9 @@ const checks = ["Answers after hours", "Sounds like your shop", "You stay in con
 
 export function Hero() {
   return (
-    <section className="container hero">
-      <div className="hero-copy">
+    <section className="hero-band">
+      <div className="container hero">
+        <div className="hero-copy">
         <HeroEntrance delay={0.04}>
           <p className="eyebrow">
             <span className="eyebrow-line" aria-hidden="true" />
@@ -52,8 +53,9 @@ export function Hero() {
             ))}
           </div>
         </HeroEntrance>
+        </div>
+        <HeroVisual />
       </div>
-      <HeroVisual />
     </section>
   );
 }

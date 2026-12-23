@@ -136,15 +136,16 @@
 
   .pain-card p {
     max-width: none;
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .pain-card h3 {
-    font-size: 23px;
+    font-size: 26px;
   }
 
   .pain-bottom {
-    line-height: 1.9;
+    font-size: 18px;
+    line-height: 1.55;
   }
 
   .agent-card {

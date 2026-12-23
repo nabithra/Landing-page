@@ -1,4 +1,5 @@
 import { Clock, MessageCircle, ShoppingBag } from "lucide-react";
+import { Mark } from "@/components/landing/Mark";
 import { Reveal } from "@/components/motion/reveal";
 import { painCards } from "@/lib/content";
 
@@ -30,7 +31,9 @@ export function PainSection() {
               <article className="pain-card">
                 <Icon size={22} aria-hidden="true" />
                 <span className="pain-number">{card.number}</span>
-                <h3>{card.title}</h3>
+                <h3>
+                  <Mark>{card.title}</Mark>
+                </h3>
                 <p>{card.body}</p>
               </article>
             </Reveal>
