@@ -1,33 +1,3 @@
-.question-marquee {
-  overflow: hidden;
-  border-block: 1px solid rgb(255 255 255 / 0.08);
-  background: var(--wine-deep);
-  color: var(--mint);
-}
-
-.question-track {
-  display: flex;
-  width: max-content;
-  gap: 42px;
-  padding-block: 16px;
-  animation: question-scroll 28s linear infinite;
-}
-
-.question-track span {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.question-track span::after {
-  content: " / ";
-  margin-left: 42px;
-  color: var(--cream);
-}
-
 .lookbook-strip {
   padding-block: 72px 28px;
   background: #fff;
@@ -66,16 +36,6 @@
   transform: scale(1.05);
 }
 
-@keyframes question-scroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (width <= 900px) {
   .lookbook-row {
     grid-auto-columns: min(72vw, 280px);
@@ -108,16 +68,9 @@
     height: 220px;
   }
 
-  .question-track span {
-    font-size: 22px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .question-track {
-    animation: none;
-  }
-
   .lookbook-row figure:hover img {
     transform: none;
   }

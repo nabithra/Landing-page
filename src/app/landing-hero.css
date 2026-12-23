@@ -180,7 +180,13 @@ em {
 }
 
 .hero-checks svg {
-  color: var(--primary);
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  stroke: #2fbf45;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .hero-visual {

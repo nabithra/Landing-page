@@ -33,4 +33,4 @@ Wordmark, hero photo, walkthrough video, and poster live in `public/assets/`. Sa
 
 ## Motion
 
-The hero copy, photo, and sample chat arrive in sequence. A question strip scrolls under the hero. Section headings, cards, and lookbook photos ease in as you scroll. On wider screens, a line draws from setup step 1 to 2, then from 2 to 3. After that first pass, the line follows the scroll. The sample conversation plays out message by message. Motion stays still when the visitor prefers reduced motion.
+The hero copy, photo, and sample chat arrive in sequence. A bent question ribbon scrolls under the hero, and slows to a stop on hover. Section headings, cards, and lookbook photos ease in as you scroll. On wider screens, a line draws from setup step 1 to 2, then from 2 to 3. After that first pass, the line follows the scroll. The sample conversation plays out message by message. Motion stays still when the visitor prefers reduced motion.

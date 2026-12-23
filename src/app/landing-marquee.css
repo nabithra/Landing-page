@@ -1,0 +1,136 @@
+.bm-strip {
+  --bm-wing: 46vw;
+  --bm-center: 58vw;
+  --bm-bend: 46deg;
+  position: relative;
+  height: 148px;
+  overflow: hidden;
+  background: var(--wine-deep);
+}
+
+.bm-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 980px;
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.bm-triptych {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  transform: translateX(-10vw) translateZ(-90px);
+  transform-style: preserve-3d;
+}
+
+.bm-panel {
+  overflow: hidden;
+  height: 100%;
+}
+
+.bm-left {
+  z-index: 1;
+  width: var(--bm-wing);
+  margin-right: -1px;
+  transform: rotateY(var(--bm-bend));
+  transform-origin: right center;
+}
+
+.bm-center {
+  z-index: 2;
+  width: var(--bm-center);
+}
+
+.bm-right {
+  z-index: 1;
+  width: var(--bm-wing);
+  margin-left: -1px;
+  transform: rotateY(calc(var(--bm-bend) * -1));
+  transform-origin: left center;
+}
+
+.bm-band {
+  position: relative;
+  height: 50%;
+  overflow: hidden;
+  background: var(--wine-deep);
+  color: var(--cream);
+}
+
+.bm-band-reverse {
+  background: var(--mint);
+  color: var(--wine-deep);
+}
+
+.bm-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: max-content;
+}
+
+.bm-group {
+  display: flex;
+  align-items: center;
+}
+
+.bm-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bm-sep {
+  display: inline-block;
+  color: var(--mint);
+  font-size: 0.85em;
+  animation: bm-sway 2.6s ease-in-out infinite;
+}
+
+.bm-band-reverse .bm-sep {
+  color: var(--wine);
+}
+
+@keyframes bm-sway {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@media (width <= 700px) {
+  .bm-strip {
+    --bm-bend: 32deg;
+    --bm-wing: 48vw;
+    --bm-center: 56vw;
+    height: 124px;
+  }
+
+  .bm-item {
+    gap: 18px;
+    padding-right: 18px;
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm-sep {
+    animation: none;
+  }
+}

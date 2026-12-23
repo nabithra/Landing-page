@@ -1,4 +1,5 @@
-import { Check, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import { ComparisonTick } from "@/components/landing/ComparisonTick";
 import { HeroVisual } from "@/components/landing/HeroVisual";
 import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
 import { HeroEntrance } from "@/components/motion/hero-entrance";
@@ -47,7 +48,7 @@ export function Hero() {
           <div className="hero-checks">
             {checks.map((item) => (
               <span key={item}>
-                <Check size={14} aria-hidden="true" />
+                <ComparisonTick />
                 {item}
               </span>
             ))}
