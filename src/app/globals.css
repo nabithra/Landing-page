@@ -2,28 +2,13 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Class variant only, so the OS color scheme cannot restyle the page. */
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -40,22 +25,13 @@
   --color-brand-hover: var(--brand-hover);
   --color-brand-foreground: var(--brand-foreground);
   --color-caption: var(--caption);
-  --color-inverse: var(--inverse);
-  --color-inverse-foreground: var(--inverse-foreground);
-  --color-inverse-muted: var(--inverse-muted);
-  --color-inverse-border: var(--inverse-border);
-  --color-inverse-highlight: var(--inverse-highlight);
-  --color-status-online: var(--status-online);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-maroon-soft: var(--maroon-soft);
+  --color-chat: var(--chat);
+  --color-chat-top: var(--chat-top);
+  --color-bubble-customer: var(--bubble-customer);
   --color-bubble-agent: var(--bubble-agent);
-  --color-bubble-whatsapp: var(--bubble-whatsapp);
-  --color-bubble-instagram: var(--bubble-instagram);
-  --color-bubble-web: var(--bubble-web);
-  --color-channel-whatsapp: var(--channel-whatsapp);
-  --color-channel-whatsapp-soft: var(--channel-whatsapp-soft);
-  --color-channel-instagram: var(--channel-instagram);
-  --color-channel-instagram-soft: var(--channel-instagram-soft);
-  --color-channel-web: var(--channel-web);
-  --color-channel-web-soft: var(--channel-web-soft);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -65,73 +41,39 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #fbf6ef;
+  --foreground: #2a1a1f;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #2a1a1f;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #0f172a;
+  --popover-foreground: #2a1a1f;
+  --primary: #7a1f3d;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
+  --secondary: #f6e8ee;
+  --secondary-foreground: #2a1a1f;
+  --muted: #f3ebe3;
+  --muted-foreground: #5c4a50;
+  --accent: #f6e8ee;
+  --accent-foreground: #7a1f3d;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #f90029;
-  /* #f90029 with white label text is 4.15:1. #ed0029 is the same red, deep enough for 4.5:1. */
-  --brand: #ed0029;
-  --brand-hover: #dc0024;
+  --border: #eadfd4;
+  --input: #eadfd4;
+  --ring: #7a1f3d;
+  --brand: #7a1f3d;
+  --brand-hover: #641832;
   --brand-foreground: #ffffff;
-  --caption: #64748b;
-  --inverse: #0f172a;
-  --inverse-foreground: #ffffff;
-  --inverse-muted: #cbd5e1;
-  --inverse-border: #1e293b;
-  --inverse-highlight: rgb(255 255 255 / 0.22);
-  --status-online: #15803d;
-  --bubble-agent: #e8edf5;
-  --bubble-whatsapp: #d1fae5;
-  --bubble-instagram: #fce7f3;
-  --bubble-web: #dbeafe;
-  --channel-whatsapp: #25d366;
-  --channel-whatsapp-soft: #ecfdf5;
-  --channel-instagram: #e1306c;
-  --channel-instagram-soft: #fdf2f8;
-  --channel-web: #2563eb;
-  --channel-web-soft: #eff6ff;
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: #f8fafc;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #0f172a;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f1f5f9;
-  --sidebar-accent-foreground: #0f172a;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #f90029;
-}
-
-@keyframes channel-tab-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+  --caption: #5c4a50;
+  --whatsapp: #128c7e;
+  --whatsapp-hover: #0f7468;
+  --maroon-soft: #f6e8ee;
+  --chat: #e5ddd5;
+  --chat-top: #075e54;
+  --bubble-customer: #dcf8c6;
+  --bubble-agent: #ffffff;
+  --radius: 0.875rem;
 }
 
 @layer base {
@@ -143,6 +85,7 @@
   }
   html {
     @apply font-sans;
+    color-scheme: light;
   }
   h1,
   h2 {

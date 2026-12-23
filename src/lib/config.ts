@@ -1,8 +1,9 @@
-/** Replace with the live scheduling URL before launch. `#book` keeps the TODO note visible. */
-export const BOOKING_URL = "#book";
+export const ACTIONPACKD_WHATSAPP_DISPLAY = "+91 81900 07072";
+export const ACTIONPACKD_WHATSAPP_E164 = "918190007072";
 
-/** Live WhatsApp agent. Empty keeps the hero button visible and disabled. */
-export const WHATSAPP_URL = "";
+export const WHATSAPP_MESSAGE =
+  "Hi, I want the boutique agent for my shop";
 
-/** Demo or VSL embed URL. Empty shows the walkthrough preview slot. */
-export const DEMO_VIDEO_URL = "";
+export const WHATSAPP_URL = `https://wa.me/${ACTIONPACKD_WHATSAPP_E164}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+
+export const AAVARNA_DEMO_URL = "https://aavarna-boutique.vercel.app/";

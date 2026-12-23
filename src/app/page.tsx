@@ -1,14 +1,12 @@
-import { AgentsSection } from "@/components/landing/AgentsSection";
-import { ChannelsSection } from "@/components/landing/ChannelsSection";
-import { DemoVideoSection } from "@/components/landing/DemoVideoSection";
+import { ChatDemo } from "@/components/landing/ChatDemo";
+import { ClosingCta } from "@/components/landing/ClosingCta";
+import { Collection } from "@/components/landing/Collection";
+import { DemoVideo } from "@/components/landing/DemoVideo";
 import { FaqSection } from "@/components/landing/FaqSection";
 import { Footer } from "@/components/landing/Footer";
 import { Hero } from "@/components/landing/Hero";
-import { HowItWorks } from "@/components/landing/HowItWorks";
 import { Navbar } from "@/components/landing/Navbar";
-import { OfferCta } from "@/components/landing/OfferCta";
-import { ProblemSolution } from "@/components/landing/ProblemSolution";
-import { ProofSection } from "@/components/landing/ProofSection";
+import { TeamSection } from "@/components/landing/TeamSection";
 
 export default function Home() {
   return (
@@ -16,14 +14,12 @@ export default function Home() {
       <Navbar />
       <main id="content">
         <Hero />
-        <DemoVideoSection />
-        <ProblemSolution />
-        <AgentsSection />
-        <ChannelsSection />
-        <HowItWorks />
-        <ProofSection />
-        <OfferCta />
+        <ChatDemo />
+        <Collection />
+        <TeamSection />
+        <DemoVideo />
         <FaqSection />
+        <ClosingCta />
       </main>
       <Footer />
     </>

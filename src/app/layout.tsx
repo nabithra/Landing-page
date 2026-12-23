@@ -1,45 +1,29 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import "./globals.css";
 
-const siteUrl = "https://actionpackd.com";
-const title = "Actionpackd — AI agents for WhatsApp, Instagram, and the web";
+const title = "Actionpackd Boutique Agents";
 const description =
-  "Agents that handle sales, support, customer care, and reminders on WhatsApp, Instagram, and your website. Customers get an answer. Your team gets the chats that need a person.";
-
-const sans = Plus_Jakarta_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+  "Your boutique, answering customers 24 hours. Agents reply on WhatsApp, share new arrivals, send payment links, and remind customers about pickup.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
   title: {
     default: title,
     template: "%s · Actionpackd",
   },
   description,
   applicationName: "Actionpackd",
-  authors: [{ name: "Actionpackd", url: siteUrl }],
+  authors: [{ name: "Actionpackd" }],
   creator: "Actionpackd",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en",
-    url: "/",
     siteName: "Actionpackd",
     title,
     description,
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title,
     description,
   },
@@ -47,8 +31,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+    <html lang="en" className="h-full antialiased">
+      <body className="flex min-h-full flex-col font-sans">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

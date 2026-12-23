@@ -1,16 +1,13 @@
-# Actionpackd landing page
+# Actionpackd boutique landing page
 
-Public site for [Actionpackd](https://actionpackd.com).
+Public page for Actionpackd boutique agents. The look follows the [boutique demo kit](https://actionpackd-boutiquedemo.vercel.app/).
 
 ## Stack
 
 - Next.js 16 (App Router, Turbopack)
 - React 19
 - Tailwind CSS 4
-- [shadcn/ui](https://ui.shadcn.com) with the `base-nova` preset (Base UI, neutral theme, Lucide)
-- Plus Jakarta Sans for UI, Geist Mono for eyebrows, step numbers, and timestamps
-- [Motion](https://motion.dev) for short, compositor-friendly entrance, scroll, and hover animations (`motion/react`)
-- One light theme. Page canvas `#F8FAFC`, cards `#FFFFFF`, ink `#0F172A`
+- One light theme. Page canvas `#FBF6EF`, ink `#2A1A1F`, maroon `#7A1F3D`
 
 ## Requirements
 
@@ -29,23 +26,10 @@ pnpm lint
 
 `pnpm dev` serves http://localhost:3000.
 
-## UI
+## Call to action
 
-Components are added as source under `src/components/ui`. `Button` is already installed.
+Every button on the page is **Message us on WhatsApp**. It opens `+91 81900 07072` with a short shop message. The Aavarna sample is a text link, not a second button.
 
-```sh
-pnpm dlx shadcn@latest add card
-pnpm dlx shadcn@latest search @shadcn -q "dialog"
-```
+## Media
 
-Import from `@/components/ui`. Icons come from `lucide-react`. Theme tokens live in `src/app/globals.css`.
-
-## Launch config
-
-`src/lib/config.ts` holds the links the page is waiting on:
-
-- `BOOKING_URL` — scheduling link. While it is `#book`, the offer card shows a TODO note.
-- `WHATSAPP_URL` — live WhatsApp agent. Empty keeps the hero button visible and disabled.
-- `DEMO_VIDEO_URL` — walkthrough embed. Empty keeps the 16:9 preview slot on the page.
-
-Client proof cards under “Real client results” stay in the layout until real metrics, quotes, and screenshots replace the TODO copy.
+Kit photos live in `public/kit` and `public/samples`. The walkthrough is `public/actionpackd-demo-video.mp4`.
