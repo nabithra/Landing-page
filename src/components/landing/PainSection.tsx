@@ -1,13 +1,9 @@
-import { Clock, MessageCircle, ShoppingBag } from "lucide-react";
+import { BagIcon } from "@/components/landing/BagIcon";
+import { ClockIcon } from "@/components/landing/ClockIcon";
 import { Mark } from "@/components/landing/Mark";
+import { MessageIcon } from "@/components/landing/MessageIcon";
 import { Reveal } from "@/components/motion/reveal";
 import { painCards } from "@/lib/content";
-
-const icons = {
-  message: MessageCircle,
-  clock: Clock,
-  bag: ShoppingBag,
-};
 
 export function PainSection() {
   return (
@@ -25,11 +21,12 @@ export function PainSection() {
       </Reveal>
       <div className="pain-grid">
         {painCards.map((card, index) => {
-          const Icon = icons[card.icon];
           return (
             <Reveal key={card.number} delay={index * 0.08} lift>
               <article className="pain-card">
-                <Icon size={22} aria-hidden="true" />
+                {card.icon === "message" ? <MessageIcon /> : null}
+                {card.icon === "clock" ? <ClockIcon /> : null}
+                {card.icon === "bag" ? <BagIcon /> : null}
                 <span className="pain-number">{card.number}</span>
                 <h3>
                   <Mark>{card.title}</Mark>

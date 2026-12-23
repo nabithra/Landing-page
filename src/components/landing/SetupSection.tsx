@@ -1,3 +1,4 @@
+import { StepConnectors } from "@/components/landing/StepConnectors";
 import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
 import { Reveal } from "@/components/motion/reveal";
 import { setupSteps } from "@/lib/content";
@@ -18,6 +19,7 @@ export function SetupSection() {
           </div>
         </Reveal>
         <div className="steps-grid">
+          <StepConnectors />
           {setupSteps.map((step, index) => (
             <Reveal key={step.number} delay={index * 0.08}>
               <div>

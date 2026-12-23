@@ -81,9 +81,21 @@ h3 {
   border-radius: 9px;
 }
 
-.pain-card > svg {
-  color: var(--wine);
-  stroke-width: 1.3px;
+.pain-clock,
+.pain-chat,
+.pain-bag {
+  display: block;
+}
+
+.pain-chat circle {
+  fill: var(--card);
+}
+
+.pain-bag .bag-handle {
+  fill: none;
+  stroke: var(--card);
+  stroke-width: 3.8;
+  stroke-linecap: round;
 }
 
 .pain-number {
