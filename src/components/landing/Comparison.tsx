@@ -1,4 +1,5 @@
-import { Check, X } from "lucide-react";
+import { ComparisonCross } from "@/components/landing/ComparisonCross";
+import { ComparisonTick } from "@/components/landing/ComparisonTick";
 import { Reveal } from "@/components/motion/reveal";
 import { afterItems, beforeItems } from "@/lib/content";
 
@@ -23,7 +24,7 @@ export function Comparison() {
             <h3>Your phone runs the day.</h3>
             {beforeItems.map((item) => (
               <p key={item}>
-                <X size={16} aria-hidden="true" />
+                <ComparisonCross />
                 {item}
               </p>
             ))}
@@ -35,7 +36,7 @@ export function Comparison() {
             <h3>You get the shop floor back.</h3>
             {afterItems.map((item) => (
               <p key={item}>
-                <Check size={16} aria-hidden="true" />
+                <ComparisonTick />
                 {item}
               </p>
             ))}

@@ -175,7 +175,7 @@
 
 .video-stage video {
   display: block;
-  width: min(100%, 285px);
+  width: min(100%, 420px);
   height: auto;
   aspect-ratio: 9 / 16;
   border-radius: 14px;

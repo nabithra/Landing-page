@@ -247,7 +247,7 @@
   }
 
   .video-stage video {
-    width: min(100%, 360px);
+    width: 100%;
   }
 
   .mini-message {

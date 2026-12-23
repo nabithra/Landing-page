@@ -108,6 +108,7 @@
   z-index: 0;
   height: 2px;
   background: var(--primary);
+  transform: scaleX(0);
   transform-origin: left center;
 }
 
