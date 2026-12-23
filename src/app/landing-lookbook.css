@@ -16,7 +16,8 @@
 .question-track span {
   font-family: var(--font-display);
   font-size: 28px;
-  letter-spacing: 0.04em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   white-space: nowrap;
 }

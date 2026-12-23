@@ -24,8 +24,8 @@
   --color-mint: var(--mint);
   --color-chat-outgoing: var(--chat-outgoing);
   --font-sans: var(--font-dm-sans), "DM Sans", sans-serif;
-  --font-serif: var(--font-bebas), "Bebas Neue", Impact, sans-serif;
-  --font-display: var(--font-bebas), "Bebas Neue", Impact, sans-serif;
+  --font-serif: var(--font-barlow), "Barlow Condensed", Impact, sans-serif;
+  --font-display: var(--font-barlow), "Barlow Condensed", Impact, sans-serif;
 }
 
 :root {

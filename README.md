@@ -9,7 +9,7 @@ The layout uses a stronger direct-response rhythm: condensed headlines, firm sec
 - Next.js 16 (App Router, Turbopack)
 - React 19
 - Tailwind CSS 4
-- Light theme only. Warm cream canvas, Bebas Neue headings, DM Sans body.
+- Light theme only. Warm cream canvas, Barlow Condensed ExtraBold headings, DM Sans body.
 
 ## Scripts
 

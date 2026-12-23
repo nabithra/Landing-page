@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, DM_Sans } from "next/font/google";
+import { Barlow_Condensed, DM_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { PAGE_DESCRIPTION, PAGE_TITLE } from "@/lib/config";
 import "./globals.css";
@@ -10,10 +10,10 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans",
 });
 
-const bebasNeue = Bebas_Neue({
+const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-bebas",
+  weight: "800",
+  variable: "--font-barlow",
 });
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${bebasNeue.variable} h-full antialiased`}>
+    <html lang="en" className={`${dmSans.variable} ${barlowCondensed.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <MotionProvider>{children}</MotionProvider>
       </body>

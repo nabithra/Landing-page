@@ -78,7 +78,7 @@
   margin: 11px 0 23px;
   font-family: var(--font-serif);
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .comparison-card p {
@@ -218,16 +218,19 @@
 .offer-stack li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
   color: var(--muted-foreground);
   font-size: 16px;
   line-height: 1.7;
 }
 
-.offer-stack svg {
-  flex-shrink: 0;
-  margin-top: 3px;
-  color: var(--primary);
+.offer-stack .tick-badge {
+  margin-top: 1px;
+}
+
+.offer-stack .tick-badge svg {
+  margin-top: 0;
+  color: #fff;
 }
 
 .final-inner > .guarantee-note {

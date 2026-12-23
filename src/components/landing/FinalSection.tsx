@@ -23,7 +23,9 @@ export function FinalSection() {
           <ul>
             {offerItems.map((item) => (
               <li key={item}>
-                <Check size={16} aria-hidden="true" />
+                <span className="tick-badge" aria-hidden="true">
+                  <Check size={15} strokeWidth={3} />
+                </span>
                 {item}
               </li>
             ))}

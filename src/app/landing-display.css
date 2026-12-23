@@ -39,8 +39,8 @@ h3,
 .offer-stack h3,
 .lookbook-strip h2 {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0.02em;
+  font-weight: 800;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
 }
 
@@ -49,7 +49,7 @@ h1,
   margin: 16px 0 14px;
   font-size: clamp(64px, 7.2vw, 98px);
   line-height: 0.9;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.02em;
 }
 
 h2,
@@ -58,7 +58,7 @@ h2,
 .final-inner h2,
 .lookbook-strip h2 {
   font-size: clamp(48px, 5.4vw, 78px);
-  line-height: 0.92;
+  line-height: 0.94;
 }
 
 h3 {
@@ -68,7 +68,7 @@ h3 {
 
 em {
   font-style: normal;
-  font-weight: 400;
+  font-weight: 800;
 }
 
 .section-heading em,
