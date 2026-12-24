@@ -1,0 +1,93 @@
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 12px;
+}
+
+.comparison-card {
+  padding: 36px 32px 28px;
+  border: 0;
+  border-radius: 28px;
+}
+
+.comparison-card h3 {
+  margin: 8px 0 18px;
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 0.92;
+}
+
+.comparison-card ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comparison-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid color-mix(in oklch, currentColor, transparent 78%);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.comparison-card.before {
+  margin: 28px -18px 28px 0;
+  padding-right: 46px;
+  background: color-mix(in oklch, var(--sand), var(--foreground) 8%);
+  color: var(--muted-foreground);
+}
+
+.comparison-card.before h3 {
+  color: var(--foreground);
+}
+
+.comparison-card.after {
+  position: relative;
+  z-index: 1;
+  background: var(--wine);
+  color: var(--cream);
+  box-shadow: 0 18px 40px var(--shadow);
+}
+
+.comparison-card.after .eyebrow,
+.comparison-card.after h3,
+.comparison-card.after li {
+  color: var(--cream);
+}
+
+.comparison-card.after .bold-tick {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  margin-top: 0;
+  color: #3ecf3a;
+}
+
+@media (width <= 900px) {
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-card {
+    padding: 28px 22px 22px;
+  }
+
+  .comparison-card.before {
+    margin: 0 12px -18px;
+    padding: 28px 22px 40px;
+  }
+
+  .comparison-card.after {
+    margin: 0;
+  }
+
+  .comparison-card li {
+    font-size: 18px;
+  }
+}

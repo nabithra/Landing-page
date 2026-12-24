@@ -1,5 +1,4 @@
-import { ComparisonCross } from "@/components/landing/ComparisonCross";
-import { ComparisonTick } from "@/components/landing/ComparisonTick";
+import { BoldTick } from "@/components/landing/BoldTick";
 import { Reveal } from "@/components/motion/reveal";
 import { afterItems, beforeItems } from "@/lib/content";
 
@@ -7,42 +6,39 @@ export function Comparison() {
   return (
     <section>
       <div className="container section">
-      <Reveal>
-        <div className="section-heading">
-          <p className="eyebrow">SAME BEAUTIFUL BOUTIQUE. A DIFFERENT KIND OF DAY.</p>
-          <h2>
-            Less chasing.
-            <br />
-            <em>More selling.</em>
-          </h2>
-        </div>
-      </Reveal>
-      <div className="comparison-grid">
         <Reveal>
-          <article className="comparison-card before">
+          <div className="section-heading">
+            <p className="eyebrow">SAME BEAUTIFUL BOUTIQUE. A DIFFERENT KIND OF DAY.</p>
+            <h2>
+              Less chasing.
+              <br />
+              <em>More selling.</em>
+            </h2>
+          </div>
+        </Reveal>
+        <div className="comparison-grid">
+          <Reveal className="comparison-card before">
             <p className="eyebrow">WITHOUT A HELPING HAND</p>
             <h3>Your phone runs the day.</h3>
-            {beforeItems.map((item) => (
-              <p key={item}>
-                <ComparisonCross />
-                {item}
-              </p>
-            ))}
-          </article>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <article className="comparison-card after">
+            <ul>
+              {beforeItems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal className="comparison-card after" delay={0.1}>
             <p className="eyebrow">WITH ACTIONPACKD</p>
             <h3>You get the shop floor back.</h3>
-            {afterItems.map((item) => (
-              <p key={item}>
-                <ComparisonTick />
-                {item}
-              </p>
-            ))}
-          </article>
-        </Reveal>
-      </div>
+            <ul>
+              {afterItems.map((item) => (
+                <li key={item}>
+                  <BoldTick />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

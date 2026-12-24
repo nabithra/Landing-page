@@ -47,64 +47,6 @@
   font-size: 14px;
 }
 
-.comparison-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  max-width: 960px;
-  margin: auto;
-}
-
-.comparison-card {
-  padding: 30px 34px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-}
-
-.before {
-  background: var(--secondary);
-}
-
-.after {
-  border-top: 3px solid var(--primary);
-  background: var(--card);
-}
-
-.after .eyebrow {
-  color: var(--primary);
-}
-
-.comparison-card h3 {
-  margin: 11px 0 23px;
-  font-family: var(--font-serif);
-  font-size: 28px;
-  font-weight: 800;
-}
-
-.comparison-card p {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  margin: 16px 0;
-  color: var(--muted-foreground);
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-.comparison-card svg {
-  flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  margin-top: 3px;
-  stroke-width: 3.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.comparison-cross {
-  stroke: #e3262e;
-}
-
 .comparison-tick {
   stroke: #2fbf45;
 }

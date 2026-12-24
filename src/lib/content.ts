@@ -143,7 +143,7 @@ export const faqs = [
   {
     question: "Do I need a new WhatsApp number?",
     answer:
-      "Message us with your current WhatsApp setup. We’ll explain the available connection options and whether your existing number can be used before you change anything.",
+      "Book the call on WhatsApp with your current setup. We’ll explain the available connection options and whether your existing number can be used before you change anything.",
   },
   {
     question: "What do you need from me to get started?",

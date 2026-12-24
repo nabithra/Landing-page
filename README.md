@@ -1,8 +1,8 @@
 # Actionpackd boutique landing page
 
-Single-page site for Actionpackd’s boutique WhatsApp agent. One call to action: **Message us on WhatsApp**.
+Single-page site for Actionpackd’s boutique WhatsApp agent. One call to action: **Book the call**. Until a calendar link is ready, that button opens WhatsApp.
 
-The layout uses a stronger direct-response rhythm: condensed headlines, firm section bands, and more product imagery. The colors stay Actionpackd’s cream, wine, and teal. The three pain-card headings use a mint marker highlight. The copy follows a direct-response structure: name the leak, show the conversation, make a clear offer, and close with a P.S.
+The page leads with the offer: what the boutique owner gets, what they do, the 24-hour go-live guarantee, and a real countdown to 31 December 2026, 11:59 PM IST. Right under the offer, a large rush headline says to be ready before the January wedding and Pongal rush. After that deadline the countdown leaves the page. Features and benefits follow as two overlapping cards: what the owner gets back, with bold green ticks, beside the quieter list of what the agent does. Then the same call to action. The colors stay Actionpackd’s cream, wine, and teal. The three pain-card headings use a mint marker highlight. The before-and-after section uses the same overlapping cards: the quieter “without” list sits behind, and the wine “with Actionpackd” card sits in front with bold green ticks.
 
 ## Stack
 
@@ -29,8 +29,8 @@ Every button is **Message us on WhatsApp**. It opens `+91 81900 07072` with a sh
 
 ## Media
 
-Wordmark, hero photo, walkthrough video, and poster live in `public/assets/`. Sample collection photos live in `public/samples/`. Extra lookbook photos live in `public/kit/` and `public/samples/`. The walkthrough is a larger frame that autoplays muted and loops.
+The headline asks the owner to book a call and see the agent. The book-the-call section keeps the questions on the left and a large countdown on the right. The guarantee heading says the boutique bot goes live in 24 hours, or the first month of support is free. The clock starts once catalogue details and required access are shared. There is no published price and no discount. Cost is explained on the call.
 
 ## Motion
 
-The hero copy, photo, and sample chat arrive in sequence. A bent question ribbon scrolls under the hero, and slows to a stop on hover. Section headings, cards, and lookbook photos ease in as you scroll. On wider screens, a line draws from setup step 1 to 2, then from 2 to 3. After that first pass, the line follows the scroll. The sample conversation plays out message by message. Motion stays still when the visitor prefers reduced motion.
+Wordmark, hero photo, walkthrough video, and poster live in `public/assets/`. The hero uses the 3:4 cinematic film, sized to the right column, muted, and looping, with no player controls and no outer frame. The 24-hour guarantee sits directly under that film. The later demonstration still uses the shorter walkthrough. Sample collection photos live in `public/samples/`. Extra lookbook photos live in `public/kit/` and `public/samples/`. Both videos autoplay muted and loop.

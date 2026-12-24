@@ -2,7 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export function WalkthroughVideo() {
+type WalkthroughVideoProps = {
+  src?: string;
+  poster?: string;
+  label?: string;
+  keepMuted?: boolean;
+  showControls?: boolean;
+};
+
+export function WalkthroughVideo({
+  src = "/assets/boutique-walkthrough.mp4",
+  poster = "/assets/boutique-walkthrough-poster.webp",
+  label = "30-second boutique agent demonstration",
+  keepMuted = false,
+  showControls = true,
+}: WalkthroughVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [allowAutoplay, setAllowAutoplay] = useState(false);
 
@@ -13,11 +27,12 @@ export function WalkthroughVideo() {
       const shouldPlay = !motionQuery.matches;
       setAllowAutoplay(shouldPlay);
       if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
       if (!shouldPlay) {
         video.pause();
         return;
       }
-      video.muted = true;
       void video.play().catch(() => {});
     };
 
@@ -33,14 +48,20 @@ export function WalkthroughVideo() {
       loop
       muted
       playsInline
-      controls
+      controls={showControls}
       preload="auto"
-      poster="/assets/boutique-walkthrough-poster.webp"
-      aria-label="30-second boutique agent demonstration"
+      poster={poster}
+      aria-label={label}
+      onVolumeChange={
+        keepMuted
+          ? (event) => {
+              event.currentTarget.muted = true;
+            }
+          : undefined
+      }
     >
-      <source src="/assets/boutique-walkthrough.mp4" type="video/mp4" />
-      Your browser does not support this video. Message us on WhatsApp and we’ll walk you
-      through it.
+      <source src={src} type="video/mp4" />
+      Your browser does not support this video. Book the call and we’ll walk you through it.
     </video>
   );
 }

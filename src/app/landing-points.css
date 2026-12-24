@@ -1,0 +1,103 @@
+.feature-benefits {
+  background: var(--cream);
+}
+
+.point-compare {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 36px;
+}
+
+.point-card {
+  padding: 36px 32px 28px;
+  border-radius: 28px;
+}
+
+.point-card h3 {
+  margin: 0 0 22px;
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 0.92;
+}
+
+.point-card ul {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.point-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid color-mix(in oklch, currentColor, transparent 78%);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.point-card-benefit {
+  position: relative;
+  z-index: 1;
+  background: var(--wine);
+  color: var(--cream);
+  box-shadow: 0 18px 40px var(--shadow);
+}
+
+.point-card-benefit .bold-tick {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  margin-top: 0;
+  color: #3ecf3a;
+}
+
+.point-card-feature {
+  margin: 28px 0 28px -18px;
+  padding-left: 46px;
+  background: color-mix(in oklch, var(--sand), var(--foreground) 8%);
+  color: var(--muted-foreground);
+}
+
+.point-card-feature h3 {
+  color: var(--foreground);
+}
+
+.repeat-cta {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.easy-cta-line {
+  margin: 0 auto 18px;
+  max-width: 18ch;
+  color: var(--wine);
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.6vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+@media (width <= 900px) {
+  .point-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .point-card {
+    padding: 28px 22px 22px;
+  }
+
+  .point-card-feature {
+    margin: -18px 12px 0;
+    padding: 40px 24px 24px;
+  }
+
+  .point-card li {
+    font-size: 18px;
+  }
+}

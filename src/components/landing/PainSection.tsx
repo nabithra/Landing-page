@@ -12,9 +12,9 @@ export function PainSection() {
         <div className="section-heading">
           <p className="eyebrow">THIS IS WHERE THE SALE GOES QUIET</p>
           <h2>
-            The sale didn’t die on the rack.
+            The order was yours at 11 pm.
             <br />
-            It died in an <em>unread chat.</em>
+            By 9 am, it was <em>someone else’s.</em>
           </h2>
           <p>Beautiful products. Happy customers in the shop. And a phone that never lets you finish a fitting.</p>
         </div>

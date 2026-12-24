@@ -8,8 +8,11 @@
 @import "./landing-motion.css";
 @import "./landing-lookbook.css";
 @import "./landing-marquee.css";
+@import "./landing-offer.css";
+@import "./landing-points.css";
 @import "./landing-display.css";
 @import "./landing-mark.css";
+@import "./landing-compare.css";
 
 @theme inline {
   --color-background: var(--background);
