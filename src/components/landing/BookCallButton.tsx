@@ -1,9 +1,8 @@
-import { ArrowRight } from "lucide-react";
-import { CTA_LABEL, CTA_LABEL_COMPACT, WHATSAPP_URL } from "@/lib/config";
-import { WhatsAppIcon } from "@/components/landing/WhatsAppIcon";
+import { ArrowRight, CalendarDays } from "lucide-react";
+import { bookingUrl, CTA_LABEL, CTA_LABEL_COMPACT } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
-export function WhatsAppButton({
+export function BookCallButton({
   compact = false,
   className,
 }: {
@@ -12,12 +11,12 @@ export function WhatsAppButton({
 }) {
   return (
     <a
-      href={WHATSAPP_URL}
+      href={bookingUrl}
       target="_blank"
       rel="noopener noreferrer"
       className={cn("cta", compact && "cta-compact", className)}
     >
-      <WhatsAppIcon />
+      <CalendarDays size={18} aria-hidden="true" />
       {compact ? CTA_LABEL_COMPACT : CTA_LABEL}
       {compact ? null : <ArrowRight size={16} aria-hidden="true" />}
     </a>

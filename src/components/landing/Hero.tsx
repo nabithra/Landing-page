@@ -1,7 +1,7 @@
 import { ShieldCheck } from "lucide-react";
 import { ComparisonTick } from "@/components/landing/ComparisonTick";
 import { HeroVisual } from "@/components/landing/HeroVisual";
-import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
+import { BookCallButton } from "@/components/landing/BookCallButton";
 import { HeroEntrance } from "@/components/motion/hero-entrance";
 
 const checks = ["Answers after hours", "Sounds like your shop", "You stay in control"];
@@ -38,7 +38,7 @@ export function Hero() {
           </p>
         </HeroEntrance>
         <HeroEntrance delay={0.42}>
-          <WhatsAppButton />
+          <BookCallButton />
           <p className="cta-note">
             <ShieldCheck size={14} aria-hidden="true" />
             See it for your shop. Cost explained before you commit.

@@ -1,5 +1,5 @@
 import { BoldTick } from "@/components/landing/BoldTick";
-import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
+import { BookCallButton } from "@/components/landing/BookCallButton";
 import { Reveal } from "@/components/motion/reveal";
 import { easyCtaLine, featureBenefits } from "@/lib/offer";
 
@@ -40,7 +40,7 @@ export function FeatureBenefits() {
         </Reveal>
         <Reveal className="repeat-cta">
           <p className="easy-cta-line">{easyCtaLine}</p>
-          <WhatsAppButton />
+          <BookCallButton />
         </Reveal>
       </div>
     </section>

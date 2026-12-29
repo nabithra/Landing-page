@@ -28,7 +28,7 @@ export const offerGets = [
 ] as const;
 
 export const offerDoes = [
-  "Book the call on WhatsApp",
+  "Pick a time that suits you",
   "Share how customers message your shop today",
   "Decide if you want the agreed bot running for your boutique",
 ] as const;

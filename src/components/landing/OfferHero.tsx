@@ -1,6 +1,6 @@
 import { DecisionCountdown } from "@/components/landing/DecisionCountdown";
 import { WalkthroughVideo } from "@/components/landing/WalkthroughVideo";
-import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
+import { BookCallButton } from "@/components/landing/BookCallButton";
 import {
   guaranteeCondition,
   guaranteeName,
@@ -31,7 +31,7 @@ export function OfferHero() {
             agent answer, and decide if this belongs in your shop.
           </p>
           <DecisionCountdown />
-          <WhatsAppButton />
+          <BookCallButton />
           <p className="offer-rationale">{offerRationale}</p>
           <div className="offer-columns">
             <div>
