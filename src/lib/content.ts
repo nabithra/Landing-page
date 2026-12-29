@@ -143,7 +143,7 @@ export const faqs = [
   {
     question: "Do I need a new WhatsApp number?",
     answer:
-      "Book the call on WhatsApp with your current setup. We’ll explain the available connection options and whether your existing number can be used before you change anything.",
+      "Pick a time that suits you and tell us about your current setup. We’ll explain the available connection options and whether your existing number can be used before you change anything.",
   },
   {
     question: "What do you need from me to get started?",
@@ -158,7 +158,7 @@ export const faqs = [
   {
     question: "How much does it cost?",
     answer:
-      "Pricing depends on your boutique’s requirements and messaging setup. Tell us about your shop on WhatsApp, and we’ll explain the scope and cost before you commit.",
+      "Pricing depends on your boutique’s requirements and messaging setup. Tell us about your shop on the call, and we’ll explain the scope and cost before you commit.",
   },
 ] as const;
 

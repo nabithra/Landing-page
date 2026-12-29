@@ -1,4 +1,7 @@
-export const WHATSAPP_URL =
+export const bookingUrl =
+  process.env.NEXT_PUBLIC_BOOKING_URL || "https://calendar.app.google/LDByraEgLWdCHmn79";
+
+export const whatsappUrl =
   "https://wa.me/918190007072?text=Hi%20Actionpackd%2C%20I%27d%20like%20to%20see%20the%20WhatsApp%20agent%20for%20my%20boutique.";
 
 export const CTA_LABEL = "Book the call";

@@ -1,5 +1,5 @@
 import { StepConnectors } from "@/components/landing/StepConnectors";
-import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
+import { BookCallButton } from "@/components/landing/BookCallButton";
 import { Reveal } from "@/components/motion/reveal";
 import { setupSteps } from "@/lib/content";
 
@@ -32,7 +32,7 @@ export function SetupSection() {
         </div>
         <Reveal delay={0.1}>
           <div className="centered-cta">
-            <WhatsAppButton />
+            <BookCallButton />
             <p>One conversation is all it takes to see if this fits your shop.</p>
           </div>
         </Reveal>

@@ -1,5 +1,6 @@
 import { Check, Sparkles } from "lucide-react";
-import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
+import { BookCallButton } from "@/components/landing/BookCallButton";
+import { WhatsAppTextLink } from "@/components/landing/WhatsAppTextLink";
 import { Reveal } from "@/components/motion/reveal";
 import { offerItems } from "@/lib/content";
 import { guaranteeName, guaranteePromise } from "@/lib/offer";
@@ -16,7 +17,7 @@ export function FinalSection() {
           <em>If it doesn’t blow your mind, walk away.</em>
         </h2>
         <p>
-          Book the call on WhatsApp. We’ll show what a boutique agent could do for your shop,
+          Pick a time that suits you. We’ll show what a boutique agent could do for your shop,
           explain the setup, and tell you the cost before you change a number or spend a rupee.
         </p>
         <div className="offer-stack">
@@ -35,7 +36,8 @@ export function FinalSection() {
         <p className="offer-guarantee">
           <strong>{guaranteeName}.</strong> {guaranteePromise}
         </p>
-        <WhatsAppButton />
+        <BookCallButton />
+        <WhatsAppTextLink className="guarantee-note" />
         <p className="guarantee-note">
           No mystery price. You stay in control of every customer conversation.
         </p>

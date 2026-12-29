@@ -1,5 +1,5 @@
 import { Logo } from "@/components/landing/Logo";
-import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
+import { BookCallButton } from "@/components/landing/BookCallButton";
 
 const navItems = [
   { href: "#see-it-work", label: "See it work" },
@@ -23,7 +23,7 @@ export function Header() {
               </a>
             ))}
           </nav>
-          <WhatsAppButton compact />
+          <BookCallButton compact />
         </div>
       </div>
     </header>

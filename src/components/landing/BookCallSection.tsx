@@ -1,5 +1,6 @@
 import { DecisionCountdown } from "@/components/landing/DecisionCountdown";
-import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
+import { BookCallButton } from "@/components/landing/BookCallButton";
+import { WhatsAppTextLink } from "@/components/landing/WhatsAppTextLink";
 import { Reveal } from "@/components/motion/reveal";
 import { bookingQuestions } from "@/lib/offer";
 
@@ -15,7 +16,7 @@ export function BookCallSection() {
             <em>Then book the call.</em>
           </h2>
           <p>
-            Book the call on WhatsApp. We’ll check fit, look at your shop, and explain the cost
+            Pick a time that suits you. We’ll check fit, look at your shop, and explain the cost
             before you commit.
           </p>
           <ol className="booking-questions">
@@ -23,7 +24,8 @@ export function BookCallSection() {
               <li key={question}>{question}</li>
             ))}
           </ol>
-          <WhatsAppButton />
+          <BookCallButton />
+          <WhatsAppTextLink className="cta-note" />
         </Reveal>
         <Reveal className="book-call-timer">
           <DecisionCountdown />
